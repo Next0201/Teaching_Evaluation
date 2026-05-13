@@ -1,5 +1,7 @@
 # Teaching Evaluation
 
+[Paper]()
+
 This repository contains the code and analysis artifacts for **CoTu**, a behavior-centered framework for evaluating large language models as programming tutors.
 
 CoTu evaluates tutoring as an interaction process rather than only as a final task outcome. It analyzes teacher messages in multi-turn programming tutoring dialogues through three complementary layers:
@@ -20,7 +22,5 @@ CoTu evaluates tutoring as an interaction process rather than only as a final ta
 - `teacher_behavior_codebook.md`: human-readable CoTu annotation codebook.
 
 ## Notes
-
-Large local archives, virtual environments, early experiment logs, and unrelated chemistry experiments are stored under `other/` locally and are ignored by Git. Generated dialogue logs are also ignored by default to keep the repository lightweight.
 
 API keys are not stored in the repository. Set credentials through environment variables such as `OPENAI_API_KEY` before running model-based generation or annotation scripts.
