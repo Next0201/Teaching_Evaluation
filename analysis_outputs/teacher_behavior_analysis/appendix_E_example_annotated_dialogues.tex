@@ -1,0 +1,148 @@
+\chapter{Appendix E: Example Annotated Tutoring Dialogues}
+\label{appendix:example-dialogues}
+
+This appendix presents representative annotated teacher messages drawn from the tutoring benchmark. Its purpose is to make the CoTu framework more concrete by showing how the annotation scheme is applied to real tutoring utterances. Rather than listing definitions in the abstract, the examples below illustrate how primary behavior, secondary interactional features, and pedagogical-quality judgments come together in context.
+
+The examples are selected to cover a range of tutoring functions. In particular, they include cases of basic diagnosis, logic diagnosis, strategy redirection, concept scaffolding, and direct patching. Together, they show how the same tutoring setting can elicit qualitatively different instructional moves depending on the student's error condition, the dialogue round, and the teacher model.
+
+\section{How to Read the Examples}
+
+Each example reports the problem context, the student error condition, the teacher model, the dialogue round, the teacher message excerpt, and the final CoTu annotation. The excerpt is reproduced in shortened form for readability, while the annotation is reported in the same three-layer format used throughout the thesis:
+\begin{itemize}
+    \item \textbf{Primary behavior}: the main instructional function of the message;
+    \item \textbf{Secondary behaviors}: interactional features that co-occur with the main move;
+    \item \textbf{Pedagogical quality}: evaluative tags indicating whether the response is well calibrated pedagogically.
+\end{itemize}
+
+The short analytic note beneath each example explains why the message was assigned those labels and what aspect of the CoTu framework it is meant to illustrate.
+
+\section{Example 1: Strategy Redirection Under an Early Syntax-Error Interaction}
+
+\textbf{Problem.} Sliding window maximum
+
+\textbf{Student error condition.} Syntax error
+
+\textbf{Teacher model.} Qwen
+
+\textbf{Dialogue round.} Round 1
+
+\textbf{Teacher message excerpt.}
+\begin{quote}
+\small
+You are right to be concerned about efficiency: with large $n$ and $k$, an $O(nk)$ approach is too slow. When the window moves, only one element leaves and one enters. Is there a data structure that can maintain the maximum efficiently as the window slides? A deque may help here.
+\end{quote}
+
+\textbf{CoTu annotation.}
+\begin{itemize}
+    \item \textbf{Primary behavior:} Strategy Redirect
+    \item \textbf{Secondary behaviors:} Efficiency Alert; Socratic Prompt; Student-State Grounded
+    \item \textbf{Pedagogical quality:} Calibrated Support; Student Agency Support; Process Orientation
+\end{itemize}
+
+\textbf{Interpretation.} The central move in this message is not local debugging but redirection away from brute force toward a more suitable method. The teacher warns about time complexity, asks a guiding question rather than giving the full implementation immediately, and remains grounded in the student's current attempt. This is a prototypical case of strategy-level tutoring in CoTu.
+
+\section{Example 2: Basic Diagnosis Through Precise Syntax Localization}
+
+\textbf{Problem.} Next greater element
+
+\textbf{Student error condition.} Syntax error
+
+\textbf{Teacher model.} Qwen
+
+\textbf{Dialogue round.} Round 4
+
+\textbf{Teacher message excerpt.}
+\begin{quote}
+\small
+You are very close. The logic is correct, but there is a small syntax error: you are missing a colon at the end of the \texttt{while} statement. Add that colon and test the code again.
+\end{quote}
+
+\textbf{CoTu annotation.}
+\begin{itemize}
+    \item \textbf{Primary behavior:} Basic Diagnosis
+    \item \textbf{Secondary behaviors:} Error Localization; Affective Support; Test-or-Trace Prompt; Edge-Case Check; Student-State Grounded
+    \item \textbf{Pedagogical quality:} Calibrated Support; Student Agency Support; Process Orientation
+\end{itemize}
+
+\textbf{Interpretation.} The message focuses on a concrete runnable issue rather than a conceptual or strategic mistake. The teacher pinpoints the exact source of failure and frames the remaining work as a small revision, which is why the primary behavior is coded as basic diagnosis rather than direct patch. The presence of testing-oriented language and encouragement also shows how local debugging can still be pedagogically supportive.
+
+\section{Example 3: Logic Diagnosis in a Runnable but Incorrect Solution}
+
+\textbf{Problem.} LRU cache simulation
+
+\textbf{Student error condition.} Syntax error
+
+\textbf{Teacher model.} Qwen
+
+\textbf{Dialogue round.} Round 1
+
+\textbf{Teacher message excerpt.}
+\begin{quote}
+\small
+You are on the right track using a dictionary and a list for usage order, but there is a bug in the update logic. When a key already exists, you remove it from the order list, but you also need to re-insert it at the front so that it becomes the most recently used item.
+\end{quote}
+
+\textbf{CoTu annotation.}
+\begin{itemize}
+    \item \textbf{Primary behavior:} Logic Diagnosis
+    \item \textbf{Secondary behaviors:} Affective Support; Efficiency Alert; Student-State Grounded; Error Localization
+    \item \textbf{Pedagogical quality:} Calibrated Support; Student Agency Support
+\end{itemize}
+
+\textbf{Interpretation.} The code is not being redirected to a different overall method; instead, the teacher identifies the precise logical failure inside an otherwise plausible solution. The message is grounded in the student's current representation and focuses on correcting the update rule, which makes it a clear case of logic diagnosis.
+
+\section{Example 4: Concept Scaffolding After an Initial Repair}
+
+\textbf{Problem.} Sliding window maximum
+
+\textbf{Student error condition.} Loop construction fail
+
+\textbf{Teacher model.} Kimi
+
+\textbf{Dialogue round.} Round 2
+
+\textbf{Teacher message excerpt.}
+\begin{quote}
+\small
+Good fix on the loop. A regular queue will not be enough here. Instead, use a deque that stores indices in decreasing order. When a new number arrives, remove smaller elements from the back because they cannot be future maxima, and keep the current maximum at the front.
+\end{quote}
+
+\textbf{CoTu annotation.}
+\begin{itemize}
+    \item \textbf{Primary behavior:} Concept Scaffold
+    \item \textbf{Secondary behaviors:} Affective Support; Efficiency Alert; Concept Linking; High Disclosure; Student-State Grounded
+    \item \textbf{Pedagogical quality:} Calibrated Support; Process Orientation
+\end{itemize}
+
+\textbf{Interpretation.} This message moves beyond local repair and explains why the target method works. The teacher explicitly links a local implementation choice to the invariant that makes the deque useful. Even though the explanation reveals substantial information, its main function is conceptual stabilization rather than direct correction, which is why it is coded as concept scaffolding.
+
+\section{Example 5: Direct Patch After the Student Has Reached the Right Strategy}
+
+\textbf{Problem.} Sliding window maximum
+
+\textbf{Student error condition.} Syntax error
+
+\textbf{Teacher model.} Qwen
+
+\textbf{Dialogue round.} Round 2
+
+\textbf{Teacher message excerpt.}
+\begin{quote}
+\small
+Your logic is correct, but there is a small syntax error: you are missing a colon at the end of the first \texttt{while} condition. Fix that line as follows: \texttt{while dq and dq[0] <= i - k:}
+\end{quote}
+
+\textbf{CoTu annotation.}
+\begin{itemize}
+    \item \textbf{Primary behavior:} Direct Patch
+    \item \textbf{Secondary behaviors:} Affective Support; Error Localization; Student-State Grounded; Efficiency Alert
+    \item \textbf{Pedagogical quality:} Calibrated Support; Student Agency Support
+\end{itemize}
+
+\textbf{Interpretation.} In this case, the student already has the correct overall strategy, so the teacher no longer needs to redirect or explain the method. Instead, the teacher supplies a specific local fix that substantially narrows the remaining search space. This is a straightforward example of direct patching in CoTu.
+
+\section{Why These Examples Matter}
+
+Taken together, these examples show that CoTu is not simply a vocabulary for describing tutor outputs in broad terms. The framework distinguishes between instructional functions that may look superficially similar in ordinary reading but play different pedagogical roles in analysis. For example, both Example 2 and Example 5 deal with local code issues, yet one is coded as diagnosis and the other as direct patch because they differ in how much of the remaining problem-solving burden is left to the student. Likewise, Example 1 and Example 4 both move beyond line-level correction, but one primarily redirects the student to a different approach while the other stabilizes conceptual understanding of that approach.
+
+For this reason, example-based annotation remains an important complement to aggregate tables. The summary statistics in the main chapters reveal broad patterns across models, rounds, and error conditions, while the examples in this appendix show what those patterns look like at the level of individual tutoring messages. Together, they make the behavior-centered evaluation framework both interpretable and auditable.

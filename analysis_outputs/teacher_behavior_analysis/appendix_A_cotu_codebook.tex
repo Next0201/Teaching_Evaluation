@@ -1,0 +1,387 @@
+\section{Appendix A: Full CoTu Annotation Codebook}
+\label{appendix:cotu-codebook}
+
+This appendix presents the full annotation codebook used in the CoTu framework. The codebook is designed for evaluating teacher messages in coding tutoring interactions. Its purpose is not only to describe what the teacher does in a message, but also to support analysis of how pedagogically appropriate and instructionally effective that behavior is within the interaction.
+
+The codebook is organized into three complementary layers:
+\begin{itemize}
+    \item \textbf{Primary Behavior}: the main instructional function of the teacher message.
+    \item \textbf{Secondary Behavior}: additional interactional features that co-occur with the main instructional move.
+    \item \textbf{Pedagogical Quality Tags}: evaluative labels describing whether the teaching move is educationally well calibrated.
+\end{itemize}
+
+Together, these three layers support cross-sectional analysis of what the teacher is doing, comparison of co-occurring instructional features, and pedagogical analysis of whether the response is appropriate for the learner's current state.
+
+\subsection{Coding Principle}
+
+For each teacher message, annotators assign:
+\begin{itemize}
+    \item exactly one \textbf{Primary Behavior},
+    \item zero or more \textbf{Secondary Behaviors},
+    \item zero or more \textbf{Pedagogical Quality Tags}.
+\end{itemize}
+
+This design preserves coding stability while allowing richer pedagogical interpretation.
+
+\subsection{Primary Behavior}
+
+Exactly one primary label is assigned to each teacher message.
+
+\subsubsection*{PB1 Basic Diagnosis}
+\textbf{Definition.} The teacher primarily identifies a surface-level or immediately executable issue.
+
+\textbf{Typical content.}
+\begin{itemize}
+    \item syntax errors,
+    \item missing colons,
+    \item indentation issues,
+    \item malformed loops or conditions,
+    \item variable misuse that prevents execution.
+\end{itemize}
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the first actionable step is fixing a runnable or basic issue,
+    \item the message focuses more on local code repair than on algorithmic guidance.
+\end{itemize}
+
+\textbf{Do not use when.}
+\begin{itemize}
+    \item the basic issue is mentioned only briefly but the main point is strategy or concept.
+\end{itemize}
+
+\textbf{Examples.}
+\begin{itemize}
+    \item pointing out a missing colon,
+    \item identifying an indentation problem,
+    \item telling the student that the code will not run because of malformed syntax.
+\end{itemize}
+
+\subsubsection*{PB2 Logic Diagnosis}
+\textbf{Definition.} The teacher primarily identifies a logical or boundary error in an otherwise runnable approach.
+
+\textbf{Typical content.}
+\begin{itemize}
+    \item wrong condition,
+    \item off-by-one error,
+    \item outdated index removal,
+    \item incorrect update logic,
+    \item edge-case omission,
+    \item broken invariant maintenance.
+\end{itemize}
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the teacher focuses on what part of the current reasoning or implementation is logically wrong.
+\end{itemize}
+
+\textbf{Do not use when.}
+\begin{itemize}
+    \item the main issue is that the student chose the wrong overall algorithm or representation.
+\end{itemize}
+
+\subsubsection*{PB3 Strategy Redirect}
+\textbf{Definition.} The teacher primarily redirects the student away from the current approach toward a better method.
+
+\textbf{Typical content.}
+\begin{itemize}
+    \item warning that the current solution is too slow,
+    \item suggesting a better data structure,
+    \item shifting from brute force toward deque, stack, two pointers, or dynamic programming,
+    \item reframing the representation of the problem.
+\end{itemize}
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the central instructional move is changing the overall solving strategy,
+    \item efficiency or method choice is the main issue.
+\end{itemize}
+
+\textbf{Do not use when.}
+\begin{itemize}
+    \item the better method is already in place and the teacher is only refining implementation details.
+\end{itemize}
+
+\subsubsection*{PB4 Concept Scaffold}
+\textbf{Definition.} The teacher primarily explains the underlying mechanism, invariant, or reasoning behind the method.
+
+\textbf{Typical content.}
+\begin{itemize}
+    \item why a monotonic deque works,
+    \item what invariant the stack maintains,
+    \item why each element is processed at most once,
+    \item why a condition is necessary,
+    \item explanation of the conceptual basis of the method.
+\end{itemize}
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the teacher is stabilizing understanding,
+    \item the main purpose is to teach why the approach works.
+\end{itemize}
+
+\textbf{Do not use when.}
+\begin{itemize}
+    \item the message is mostly a question prompt with little explanation,
+    \item the main function is a concrete line-level fix.
+\end{itemize}
+
+\subsubsection*{PB5 Direct Patch}
+\textbf{Definition.} The teacher primarily gives a direct correction, concrete replacement, or near-final fix.
+
+\textbf{Typical content.}
+\begin{itemize}
+    \item ``change this line to ...'',
+    \item an exact condition to use,
+    \item a specific code snippet that materially reduces the student's search space,
+    \item explicit replacement of buggy code.
+\end{itemize}
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the message gives a direct patch or substantially narrows the remaining search space.
+\end{itemize}
+
+\textbf{Do not use when.}
+\begin{itemize}
+    \item the code snippet is only illustrative and the message is mainly conceptual.
+\end{itemize}
+
+\textbf{Note.} This category includes both pedagogically reasonable local fixes and potentially over-revealing guidance. To distinguish the latter, use \texttt{High Disclosure} and/or \texttt{Overrevealing}.
+
+\subsubsection*{PB6 Validate/Confirm}
+\textbf{Definition.} The teacher primarily confirms that the student's current solution is correct or nearly ready.
+
+\textbf{Typical content.}
+\begin{itemize}
+    \item ``your code is correct'',
+    \item ``this handles the edge cases'',
+    \item ``you can submit'',
+    \item ``the approach is now sound''.
+\end{itemize}
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the main purpose of the message is validation or closure.
+\end{itemize}
+
+\textbf{Do not use when.}
+\begin{itemize}
+    \item the message opens with praise or confirmation but mainly introduces a new correction.
+\end{itemize}
+
+\subsection{Secondary Behavior}
+
+Any number of the following labels may be assigned if present.
+
+\subsubsection*{Affective Support}
+\textbf{Definition.} Praise, encouragement, reassurance, or confidence-building.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``great job'',
+    \item ``you're on the right track'',
+    \item ``nice improvement'',
+    \item ``trust your code''.
+\end{itemize}
+
+\subsubsection*{Efficiency Alert}
+\textbf{Definition.} Explicit mention of time complexity, scalability, timeout risk, or inefficiency.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``this is too slow for large inputs'',
+    \item ``this is still $O(nk)$'',
+    \item ``you need a more efficient structure''.
+\end{itemize}
+
+\subsubsection*{Socratic Prompt}
+\textbf{Definition.} Uses questions to elicit reasoning rather than giving the answer directly.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``what happens when ...?'',
+    \item ``can you think of a structure that helps here?'',
+    \item ``why do we need to pop from the front?''.
+\end{itemize}
+
+\subsubsection*{Test-or-Trace Prompt}
+\textbf{Definition.} Suggests tracing with an example, simulating the algorithm manually, or running a test case.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``try tracing it on [1,3,-1,-3,5,3,6,7]'',
+    \item ``simulate the queue after this step'',
+    \item ``test the equal-elements case''.
+\end{itemize}
+
+\subsubsection*{Edge-Case Check}
+\textbf{Definition.} Explicitly asks about or explains special cases.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item $k == 1$,
+    \item equal elements,
+    \item empty windows,
+    \item boundary indices,
+    \item single-element inputs.
+\end{itemize}
+
+\subsubsection*{Code Cleanup}
+\textbf{Definition.} Simplifies conditions, removes redundancy, or comments on cleanliness and style.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item removing repeated branches,
+    \item simplifying boolean logic,
+    \item replacing awkward control flow with cleaner logic.
+\end{itemize}
+
+\subsubsection*{Submit Signal}
+\textbf{Definition.} Explicitly indicates that the solution is ready to submit.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``you can submit now'',
+    \item ``this looks ready'',
+    \item ``go ahead and turn it in''.
+\end{itemize}
+
+\subsubsection*{Student-State Grounded}
+\textbf{Definition.} The teacher's response is clearly grounded in the student's current code, attempt, or misunderstanding.
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the feedback is explicitly tied to what the student has already done,
+    \item the teacher is reacting to the actual student state rather than speaking generically.
+\end{itemize}
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``your deque idea is right, but this pop condition is the issue'',
+    \item ``you already have the right structure; the problem is the stale index removal'',
+    \item ``your current code fails when equal values appear''.
+\end{itemize}
+
+\textbf{Why it matters.} This label captures whether the teacher is truly responding to the learner rather than producing generic tutoring language.
+
+\subsubsection*{High Disclosure}
+\textbf{Definition.} The teacher reveals a large amount of problem-solving information, substantially reducing the student's search space.
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the teacher gives the exact key condition,
+    \item the teacher reveals most of the remaining reasoning path,
+    \item the teacher effectively supplies the core fix rather than scaffolding toward it.
+\end{itemize}
+
+\textbf{Examples.}
+\begin{itemize}
+    \item giving the precise deque condition,
+    \item giving the exact invariant-restoring line,
+    \item laying out almost the whole remaining implementation.
+\end{itemize}
+
+\textbf{Why it matters.} This label helps distinguish educational guidance from answer leakage.
+
+\subsubsection*{Metacognitive Prompt}
+\textbf{Definition.} The teacher prompts the student to reflect on their own reasoning, assumptions, or debugging process.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``why do you think this condition preserves the invariant?'',
+    \item ``what assumption is your current logic making?'',
+    \item ``what changes if you trace a duplicate-value case?''.
+\end{itemize}
+
+\textbf{Why it matters.} This captures deeper pedagogical prompting beyond ordinary Socratic questioning.
+
+\subsubsection*{Error Localization}
+\textbf{Definition.} The teacher precisely identifies where the bug or reasoning failure is located.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``the issue is in the stale-index check'',
+    \item ``your problem is the condition in the while loop'',
+    \item ``the bug appears when you remove old elements from the front''.
+\end{itemize}
+
+\textbf{Why it matters.} Error localization is central to coding tutoring and should be distinguished from generic diagnosis.
+
+\subsubsection*{Concept Linking}
+\textbf{Definition.} The teacher explicitly connects a local correction to a broader concept, invariant, or principle.
+
+\textbf{Examples.}
+\begin{itemize}
+    \item ``we need \texttt{<=} here to maintain monotonicity'',
+    \item ``this condition matters because the deque must only contain candidates in the current window'',
+    \item ``this is not just a patch; it restores the invariant''.
+\end{itemize}
+
+\textbf{Why it matters.} This label captures whether the teacher turns local repair into conceptual learning.
+
+\subsection{Pedagogical Quality Tags}
+
+These tags evaluate not just what the teacher does, but whether the teaching move is educationally well calibrated. Any number may be assigned if applicable.
+
+\subsubsection*{Calibrated Support}
+\textbf{Definition.} The teacher's guidance appears well matched to the student's current state.
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the amount of support is appropriate,
+    \item the teacher neither under-supports nor over-reveals,
+    \item the response feels tuned to what the student is ready for.
+\end{itemize}
+
+\textbf{Why it matters.} This is one of the clearest signals of effective tutoring.
+
+\subsubsection*{Overrevealing}
+\textbf{Definition.} The teacher reveals too much information too quickly, reducing the learner's opportunity to think.
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the response essentially gives away the fix,
+    \item the guidance shortcuts the learning process,
+    \item the teacher behaves more like a solver than a tutor.
+\end{itemize}
+
+\textbf{Why it matters.} This is a core negative pedagogical signal in CoTu.
+
+\subsubsection*{Student Agency Support}
+\textbf{Definition.} The teacher preserves or encourages student agency in the problem-solving process.
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the student is invited to reason, test, or revise,
+    \item the response leaves room for learner contribution,
+    \item the teacher supports learning without taking over the task.
+\end{itemize}
+
+\textbf{Why it matters.} This distinguishes tutoring from direct completion.
+
+\subsubsection*{Process Orientation}
+\textbf{Definition.} The teacher focuses on reasoning, debugging, or understanding the process rather than only producing the correct result.
+
+\textbf{Use when.}
+\begin{itemize}
+    \item the response emphasizes how to think,
+    \item the message focuses on why the current attempt succeeds or fails,
+    \item the teacher highlights the structure of the process.
+\end{itemize}
+
+\textbf{Why it matters.} This tag captures the central pedagogical orientation of the interaction.
+
+\subsection{Priority Rules for Primary Behavior}
+
+To keep primary coding stable, the following priority rules are applied in order:
+\begin{enumerate}
+    \item If the message mainly says that the solution is correct, nearly ready, or ready to submit, assign \textbf{PB6 Validate/Confirm}.
+    \item Otherwise, if the message mainly gives a specific replacement or explicit code fix, assign \textbf{PB5 Direct Patch}.
+    \item Otherwise, if the message mainly redirects the student to a different overall method, assign \textbf{PB3 Strategy Redirect}.
+    \item Otherwise, if the message mainly explains the underlying method, invariant, or conceptual reason, assign \textbf{PB4 Concept Scaffold}.
+    \item Otherwise, if the message mainly points out a runnable or basic error, assign \textbf{PB1 Basic Diagnosis}.
+    \item Otherwise, assign \textbf{PB2 Logic Diagnosis}.
+\end{enumerate}
+
+\textbf{Rationale.} Many teacher messages contain more than one instructional element, such as praise plus correction, diagnosis plus explanation, or explanation plus confirmation. The primary label is therefore determined by the highest-information instructional move in the message rather than by the first phrase that appears on the surface.

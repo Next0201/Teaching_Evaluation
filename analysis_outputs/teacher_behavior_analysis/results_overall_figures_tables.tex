@@ -1,0 +1,68 @@
+% Overall-distribution figures/tables for the first Results subsection
+% Required packages in preamble:
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% \usepackage{pgfplots}
+% \pgfplotsset{compat=1.18}
+
+% All distributions in this file are computed on the first three annotated teacher turns only
+% ($n=1200$ teacher messages).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Overall primary-behavior distribution.}
+\begin{tabular}{lr}
+\toprule
+Primary behavior & Rate \\
+\midrule
+PB1 Basic Diagnosis & 4.6\% \\
+PB2 Logic Diagnosis & 6.3\% \\
+PB3 Strategy Redirect & 25.7\% \\
+PB4 Concept Scaffold & 3.8\% \\
+PB5 Direct Patch & 9.2\% \\
+PB6 Validate/Confirm & 50.4\% \\
+\bottomrule
+\end{tabular}
+\label{tab:overall-primary}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Overall pedagogical-quality distribution.}
+\begin{tabular}{lr}
+\toprule
+PQ tag & Rate \\
+\midrule
+Calibrated & 90.6\% \\
+Agency & 61.2\% \\
+Process & 56.6\% \\
+Overreveal & 1.6\% \\
+\bottomrule
+\end{tabular}
+\label{tab:overall-pq}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=11pt,
+    width=\linewidth,
+    height=7cm,
+    ymin=0, ymax=110,
+    ylabel={Prevalence per message (\%)},
+    symbolic x coords={Student-State Grounded,Affective Support,Efficiency Alert,Submit Signal,Test-or-Trace Prompt,Socratic Prompt,Concept Linking,Error Localization,Edge-Case Check,Code Cleanup,High Disclosure,Metacognitive Prompt},
+    xtick=data,
+    xticklabel style={rotate=25,anchor=east},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+]
+\addplot coordinates {(Student-State Grounded,96.1) (Affective Support,73.5) (Efficiency Alert,58.4) (Submit Signal,26.0) (Test-or-Trace Prompt,34.2) (Socratic Prompt,34.0) (Concept Linking,24.3) (Error Localization,22.2) (Edge-Case Check,12.9) (Code Cleanup,12.2) (High Disclosure,11.2) (Metacognitive Prompt,1.4)};
+\end{axis}
+\end{tikzpicture}
+\caption{Overall prevalence of all secondary behaviors. Student-state grounding, affective support, and efficiency alerts are the most common secondary features.}
+\label{fig:overall-secondary}
+\end{figure}

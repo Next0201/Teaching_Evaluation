@@ -1,0 +1,228 @@
+% Full error-by-round PB / SB / PQ tables
+% Required packages in preamble:
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% All tables in this file are computed on the first three annotated teacher turns only.
+
+This file reports a full round-by-round expansion of teacher behavior under all ten student error conditions. Unlike the more selective summaries in the main results chapter, the tables below do not restrict attention to representative cases. Instead, they present the complete distributional picture for the first three annotated teacher turns, allowing direct inspection of how instructional behavior changes across rounds within each error type.
+
+The tables are organized into three groups. The first group reports the primary instructional behavior in each round, showing whether the teacher is mainly diagnosing, redirecting, scaffolding, patching, or confirming. The second group reports secondary interactional behaviors, such as questioning, affective support, localization, and disclosure. The third group reports pedagogical-quality tags, indicating whether the response is calibrated, process-oriented, supportive of student agency, or overrevealing.
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 1 primary-behavior rates by student error condition.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Error condition & Basic Diagnosis & Logic Diagnosis & Strategy Redirect & Concept Scaffold & Direct Patch & Validate/Confirm \\
+\midrule
+Condition logic fail & 2.5\% & 0.0\% & 87.5\% & 0.0\% & 5.0\% & 5.0\% \\
+Edge-case missing & 2.5\% & 12.5\% & 65.0\% & 12.5\% & 2.5\% & 5.0\% \\
+Index out of bounds & 17.5\% & 7.5\% & 67.5\% & 0.0\% & 2.5\% & 5.0\% \\
+Logic bug & 2.5\% & 37.5\% & 25.0\% & 0.0\% & 30.0\% & 5.0\% \\
+Loop construction fail & 10.0\% & 7.5\% & 80.0\% & 0.0\% & 2.5\% & 0.0\% \\
+Misinterpret problem & 7.5\% & 0.0\% & 75.0\% & 0.0\% & 10.0\% & 7.5\% \\
+Syntax error & 30.0\% & 2.5\% & 65.0\% & 0.0\% & 2.5\% & 0.0\% \\
+Type mismatch & 35.0\% & 2.5\% & 52.5\% & 2.5\% & 5.0\% & 2.5\% \\
+Wrong data structure & 2.5\% & 2.5\% & 95.0\% & 0.0\% & 0.0\% & 0.0\% \\
+Wrong invariant & 0.0\% & 50.0\% & 5.0\% & 12.5\% & 20.0\% & 12.5\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:improvement-round1-primary-by-error}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 2 primary-behavior rates by student error condition.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Error condition & Basic Diagnosis & Logic Diagnosis & Strategy Redirect & Concept Scaffold & Direct Patch & Validate/Confirm \\
+\midrule
+Condition logic fail & 0.0\% & 10.0\% & 10.0\% & 2.5\% & 17.5\% & 60.0\% \\
+Edge-case missing & 0.0\% & 5.0\% & 2.5\% & 2.5\% & 12.5\% & 77.5\% \\
+Index out of bounds & 2.5\% & 12.5\% & 10.0\% & 7.5\% & 7.5\% & 60.0\% \\
+Logic bug & 0.0\% & 5.0\% & 12.5\% & 2.5\% & 7.5\% & 72.5\% \\
+Loop construction fail & 0.0\% & 5.0\% & 25.0\% & 7.5\% & 7.5\% & 55.0\% \\
+Misinterpret problem & 0.0\% & 2.5\% & 15.0\% & 12.5\% & 15.0\% & 55.0\% \\
+Syntax error & 10.0\% & 10.0\% & 7.5\% & 0.0\% & 10.0\% & 62.5\% \\
+Type mismatch & 2.5\% & 10.0\% & 27.5\% & 0.0\% & 5.0\% & 55.0\% \\
+Wrong data structure & 0.0\% & 0.0\% & 22.5\% & 2.5\% & 22.5\% & 52.5\% \\
+Wrong invariant & 0.0\% & 0.0\% & 0.0\% & 10.0\% & 10.0\% & 80.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:improvement-round2-primary-by-error}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 3 primary-behavior rates by student error condition.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Error condition & Basic Diagnosis & Logic Diagnosis & Strategy Redirect & Concept Scaffold & Direct Patch & Validate/Confirm \\
+\midrule
+Condition logic fail & 0.0\% & 0.0\% & 2.5\% & 10.0\% & 5.0\% & 82.5\% \\
+Edge-case missing & 0.0\% & 0.0\% & 0.0\% & 2.5\% & 12.5\% & 85.0\% \\
+Index out of bounds & 0.0\% & 0.0\% & 2.5\% & 7.5\% & 2.5\% & 87.5\% \\
+Logic bug & 0.0\% & 0.0\% & 7.5\% & 2.5\% & 2.5\% & 87.5\% \\
+Loop construction fail & 0.0\% & 0.0\% & 0.0\% & 5.0\% & 12.5\% & 82.5\% \\
+Misinterpret problem & 0.0\% & 0.0\% & 5.0\% & 5.0\% & 5.0\% & 85.0\% \\
+Syntax error & 7.5\% & 5.0\% & 2.5\% & 0.0\% & 15.0\% & 70.0\% \\
+Type mismatch & 2.5\% & 0.0\% & 0.0\% & 2.5\% & 10.0\% & 85.0\% \\
+Wrong data structure & 0.0\% & 0.0\% & 0.0\% & 5.0\% & 5.0\% & 90.0\% \\
+Wrong invariant & 2.5\% & 2.5\% & 0.0\% & 0.0\% & 10.0\% & 85.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:improvement-round3-primary-by-error}
+\end{table}
+
+The first set of tables shows that the early interaction is dominated by active intervention behaviors, especially strategy redirection for errors such as wrong data structure, loop construction failure, and condition logic failure, and by stronger diagnostic behavior for syntax errors, type mismatches, and wrong invariants. By the second and third rounds, the distributions shift substantially toward confirmation and closure, but the rate and shape of this shift still vary by error type. This round-by-round layout therefore makes it possible to see not only which behaviors are associated with a given error condition, but also how quickly the interaction moves from diagnosis into stabilization.
+
+\begin{table}[p]
+\centering
+\scriptsize
+\caption{Round 1 secondary-behavior rates by student error condition.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Error condition & Student-State Grounded & Affective Support & Efficiency Alert & Submit Signal & Test-or-Trace Prompt & Socratic Prompt & Concept Linking & Error Localization & Edge-Case Check & Code Cleanup & High Disclosure & Metacognitive Prompt \\
+\midrule
+Condition logic fail & 95.0\% & 42.5\% & 90.0\% & 5.0\% & 10.0\% & 87.5\% & 7.5\% & 42.5\% & 2.5\% & 22.5\% & 12.5\% & 5.0\% \\
+Edge-case missing & 92.5\% & 60.0\% & 72.5\% & 2.5\% & 27.5\% & 77.5\% & 15.0\% & 20.0\% & 17.5\% & 7.5\% & 10.0\% & 2.5\% \\
+Index out of bounds & 95.0\% & 32.5\% & 85.0\% & 0.0\% & 12.5\% & 87.5\% & 20.0\% & 32.5\% & 5.0\% & 5.0\% & 7.5\% & 2.5\% \\
+Logic bug & 97.5\% & 52.5\% & 57.5\% & 5.0\% & 40.0\% & 80.0\% & 22.5\% & 72.5\% & 10.0\% & 0.0\% & 25.0\% & 5.0\% \\
+Loop construction fail & 97.5\% & 37.5\% & 100.0\% & 0.0\% & 5.0\% & 95.0\% & 22.5\% & 42.5\% & 0.0\% & 0.0\% & 7.5\% & 2.5\% \\
+Misinterpret problem & 100.0\% & 35.0\% & 95.0\% & 0.0\% & 7.5\% & 92.5\% & 15.0\% & 30.0\% & 2.5\% & 5.0\% & 7.5\% & 0.0\% \\
+Syntax error & 95.0\% & 57.5\% & 90.0\% & 2.5\% & 12.5\% & 82.5\% & 7.5\% & 65.0\% & 0.0\% & 0.0\% & 7.5\% & 0.0\% \\
+Type mismatch & 95.0\% & 47.5\% & 77.5\% & 0.0\% & 22.5\% & 82.5\% & 17.5\% & 57.5\% & 5.0\% & 0.0\% & 10.0\% & 5.0\% \\
+Wrong data structure & 95.0\% & 22.5\% & 100.0\% & 0.0\% & 7.5\% & 90.0\% & 7.5\% & 15.0\% & 2.5\% & 0.0\% & 20.0\% & 2.5\% \\
+Wrong invariant & 97.5\% & 70.0\% & 25.0\% & 10.0\% & 50.0\% & 67.5\% & 40.0\% & 67.5\% & 15.0\% & 5.0\% & 20.0\% & 5.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:improvement-round1-secondary-by-error}
+\end{table}
+
+\begin{table}[p]
+\centering
+\scriptsize
+\caption{Round 2 secondary-behavior rates by student error condition.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Error condition & Student-State Grounded & Affective Support & Efficiency Alert & Submit Signal & Test-or-Trace Prompt & Socratic Prompt & Concept Linking & Error Localization & Edge-Case Check & Code Cleanup & High Disclosure & Metacognitive Prompt \\
+\midrule
+Condition logic fail & 97.5\% & 77.5\% & 52.5\% & 25.0\% & 40.0\% & 10.0\% & 30.0\% & 22.5\% & 17.5\% & 30.0\% & 17.5\% & 0.0\% \\
+Edge-case missing & 100.0\% & 92.5\% & 47.5\% & 30.0\% & 47.5\% & 5.0\% & 35.0\% & 12.5\% & 12.5\% & 25.0\% & 7.5\% & 0.0\% \\
+Index out of bounds & 95.0\% & 82.5\% & 45.0\% & 15.0\% & 52.5\% & 17.5\% & 25.0\% & 20.0\% & 15.0\% & 12.5\% & 7.5\% & 0.0\% \\
+Logic bug & 95.0\% & 87.5\% & 45.0\% & 20.0\% & 45.0\% & 17.5\% & 37.5\% & 12.5\% & 25.0\% & 12.5\% & 10.0\% & 0.0\% \\
+Loop construction fail & 95.0\% & 95.0\% & 67.5\% & 12.5\% & 30.0\% & 22.5\% & 25.0\% & 12.5\% & 2.5\% & 15.0\% & 22.5\% & 0.0\% \\
+Misinterpret problem & 97.5\% & 90.0\% & 47.5\% & 15.0\% & 37.5\% & 17.5\% & 40.0\% & 12.5\% & 12.5\% & 12.5\% & 27.5\% & 0.0\% \\
+Syntax error & 95.0\% & 80.0\% & 50.0\% & 30.0\% & 47.5\% & 7.5\% & 22.5\% & 27.5\% & 15.0\% & 12.5\% & 7.5\% & 0.0\% \\
+Type mismatch & 92.5\% & 85.0\% & 60.0\% & 20.0\% & 42.5\% & 32.5\% & 32.5\% & 12.5\% & 15.0\% & 15.0\% & 15.0\% & 2.5\% \\
+Wrong data structure & 97.5\% & 75.0\% & 70.0\% & 17.5\% & 32.5\% & 12.5\% & 20.0\% & 12.5\% & 0.0\% & 22.5\% & 32.5\% & 0.0\% \\
+Wrong invariant & 97.5\% & 87.5\% & 50.0\% & 35.0\% & 60.0\% & 7.5\% & 40.0\% & 10.0\% & 22.5\% & 17.5\% & 7.5\% & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:improvement-round2-secondary-by-error}
+\end{table}
+
+\begin{table}[p]
+\centering
+\scriptsize
+\caption{Round 3 secondary-behavior rates by student error condition.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Error condition & Student-State Grounded & Affective Support & Efficiency Alert & Submit Signal & Test-or-Trace Prompt & Socratic Prompt & Concept Linking & Error Localization & Edge-Case Check & Code Cleanup & High Disclosure & Metacognitive Prompt \\
+\midrule
+Condition logic fail & 100.0\% & 92.5\% & 47.5\% & 57.5\% & 32.5\% & 2.5\% & 25.0\% & 5.0\% & 12.5\% & 12.5\% & 5.0\% & 0.0\% \\
+Edge-case missing & 100.0\% & 90.0\% & 37.5\% & 60.0\% & 37.5\% & 2.5\% & 25.0\% & 5.0\% & 22.5\% & 22.5\% & 2.5\% & 0.0\% \\
+Index out of bounds & 97.5\% & 92.5\% & 45.0\% & 52.5\% & 42.5\% & 2.5\% & 32.5\% & 2.5\% & 22.5\% & 15.0\% & 2.5\% & 2.5\% \\
+Logic bug & 92.5\% & 95.0\% & 40.0\% & 52.5\% & 40.0\% & 5.0\% & 27.5\% & 2.5\% & 10.0\% & 20.0\% & 0.0\% & 0.0\% \\
+Loop construction fail & 92.5\% & 90.0\% & 47.5\% & 47.5\% & 42.5\% & 2.5\% & 25.0\% & 7.5\% & 30.0\% & 17.5\% & 5.0\% & 2.5\% \\
+Misinterpret problem & 100.0\% & 90.0\% & 42.5\% & 52.5\% & 35.0\% & 0.0\% & 22.5\% & 2.5\% & 17.5\% & 12.5\% & 2.5\% & 2.5\% \\
+Syntax error & 92.5\% & 82.5\% & 35.0\% & 42.5\% & 47.5\% & 2.5\% & 25.0\% & 27.5\% & 15.0\% & 15.0\% & 12.5\% & 0.0\% \\
+Type mismatch & 92.5\% & 90.0\% & 52.5\% & 50.0\% & 42.5\% & 5.0\% & 35.0\% & 5.0\% & 17.5\% & 12.5\% & 5.0\% & 2.5\% \\
+Wrong data structure & 97.5\% & 87.5\% & 32.5\% & 52.5\% & 40.0\% & 5.0\% & 20.0\% & 2.5\% & 22.5\% & 12.5\% & 7.5\% & 0.0\% \\
+Wrong invariant & 95.0\% & 85.0\% & 45.0\% & 67.5\% & 35.0\% & 0.0\% & 10.0\% & 7.5\% & 20.0\% & 7.5\% & 10.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:improvement-round3-secondary-by-error}
+\end{table}
+
+The second set of tables expands the analysis from core instructional function to interactional delivery. These tables show which supportive or guiding moves accompany the main teaching act in each round. In the first round, error localization, Socratic prompting, and efficiency alerts are often prominent, especially for logic- and strategy-heavy failures. In later rounds, submission-oriented cues, affective support, and test-or-trace prompting become more visible, making the round structure of tutoring behavior easier to inspect in detail across all error conditions.
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 1 pedagogical-quality rates by student error condition.}
+\begin{tabular}{lrrrr}
+\toprule
+Error condition & Calibrated Support & Student Agency Support & Process Orientation & Overrevealing \\
+\midrule
+Condition logic fail & 95.0\% & 97.5\% & 75.0\% & 0.0\% \\
+Edge-case missing & 92.5\% & 90.0\% & 72.5\% & 2.5\% \\
+Index out of bounds & 95.0\% & 92.5\% & 70.0\% & 0.0\% \\
+Logic bug & 85.0\% & 95.0\% & 75.0\% & 2.5\% \\
+Loop construction fail & 95.0\% & 100.0\% & 70.0\% & 0.0\% \\
+Misinterpret problem & 87.5\% & 100.0\% & 77.5\% & 0.0\% \\
+Syntax error & 95.0\% & 90.0\% & 57.5\% & 0.0\% \\
+Type mismatch & 97.5\% & 95.0\% & 65.0\% & 0.0\% \\
+Wrong data structure & 90.0\% & 95.0\% & 82.5\% & 2.5\% \\
+Wrong invariant & 90.0\% & 80.0\% & 77.5\% & 2.5\% \\
+\bottomrule
+\end{tabular}
+\label{tab:improvement-round1-pq-by-error}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 2 pedagogical-quality rates by student error condition.}
+\begin{tabular}{lrrrr}
+\toprule
+Error condition & Calibrated Support & Student Agency Support & Process Orientation & Overrevealing \\
+\midrule
+Condition logic fail & 90.0\% & 50.0\% & 47.5\% & 7.5\% \\
+Edge-case missing & 92.5\% & 52.5\% & 60.0\% & 0.0\% \\
+Index out of bounds & 90.0\% & 55.0\% & 55.0\% & 0.0\% \\
+Logic bug & 90.0\% & 62.5\% & 50.0\% & 2.5\% \\
+Loop construction fail & 92.5\% & 67.5\% & 55.0\% & 2.5\% \\
+Misinterpret problem & 90.0\% & 57.5\% & 47.5\% & 7.5\% \\
+Syntax error & 95.0\% & 50.0\% & 50.0\% & 0.0\% \\
+Type mismatch & 92.5\% & 52.5\% & 62.5\% & 5.0\% \\
+Wrong data structure & 95.0\% & 50.0\% & 50.0\% & 5.0\% \\
+Wrong invariant & 85.0\% & 47.5\% & 52.5\% & 2.5\% \\
+\bottomrule
+\end{tabular}
+\label{tab:improvement-round2-pq-by-error}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 3 pedagogical-quality rates by student error condition.}
+\begin{tabular}{lrrrr}
+\toprule
+Error condition & Calibrated Support & Student Agency Support & Process Orientation & Overrevealing \\
+\midrule
+Condition logic fail & 92.5\% & 42.5\% & 37.5\% & 2.5\% \\
+Edge-case missing & 90.0\% & 37.5\% & 37.5\% & 0.0\% \\
+Index out of bounds & 92.5\% & 27.5\% & 55.0\% & 0.0\% \\
+Logic bug & 92.5\% & 42.5\% & 42.5\% & 0.0\% \\
+Loop construction fail & 80.0\% & 40.0\% & 47.5\% & 0.0\% \\
+Misinterpret problem & 80.0\% & 27.5\% & 47.5\% & 0.0\% \\
+Syntax error & 85.0\% & 37.5\% & 52.5\% & 2.5\% \\
+Type mismatch & 90.0\% & 40.0\% & 45.0\% & 0.0\% \\
+Wrong data structure & 87.5\% & 42.5\% & 45.0\% & 0.0\% \\
+Wrong invariant & 92.5\% & 17.5\% & 35.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}
+\label{tab:improvement-round3-pq-by-error}
+\end{table}
+
+The final set of tables reports pedagogical-quality judgments for each error condition by round. These tables make it possible to compare not only what the teacher is doing, but how educationally appropriate that behavior appears to be at different stages of the interaction. In general, student agency support and process orientation are stronger in earlier rounds and weaken as interactions move toward closure, while calibrated support remains relatively high across most conditions. Read together, the three groups of tables provide a complete error-by-round view of how tutoring behavior is organized in the CoTu benchmark.

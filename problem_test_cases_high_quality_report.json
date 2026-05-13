@@ -1,0 +1,1102 @@
+[
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single element",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 7,
+    "output_chars": 2
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "small classic sample",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 22,
+    "output_chars": 11
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "small with k=n",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 16,
+    "output_chars": 1
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "all equal values",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 45,
+    "output_chars": 27
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "negative values and repeats",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 41,
+    "output_chars": 26
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "large n with k around n/2, seed=11",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 50262,
+    "output_chars": 24005
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "large n with k around n/2, seed=23",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 63015,
+    "output_chars": 30005
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "large n with k around n/2, seed=31",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 76096,
+    "output_chars": 36005
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "large n with k around n/2, seed=41",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 88253,
+    "output_chars": 42005
+  },
+  {
+    "problem_id": "custom_sliding_window_maximum",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "large n with k around n/2, seed=53",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 100517,
+    "output_chars": 48005
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single element",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 4,
+    "output_chars": 2
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "small increasing",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 12,
+    "output_chars": 10
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "small decreasing",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 12,
+    "output_chars": 14
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "duplicates and plateaus",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 23,
+    "output_chars": 22
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "mixed local peaks",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 18,
+    "output_chars": 17
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly decreasing array n=8000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 38898,
+    "output_chars": 23999
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly decreasing array n=10000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 48900,
+    "output_chars": 29999
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly decreasing array n=12000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 60900,
+    "output_chars": 35999
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly decreasing array n=14000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 72900,
+    "output_chars": 41999
+  },
+  {
+    "problem_id": "custom_next_greater_element",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly decreasing array n=16000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 84900,
+    "output_chars": 47999
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single zero bar",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 4,
+    "output_chars": 1
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "classic sample",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 14,
+    "output_chars": 2
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "all zero bars",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 14,
+    "output_chars": 1
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "flat plateau",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 18,
+    "output_chars": 2
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "mixed small bars",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 23,
+    "output_chars": 2
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly increasing heights n=2000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 8898,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly increasing heights n=2500",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 11398,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly increasing heights n=3000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 13898,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly increasing heights n=3500",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 16398,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_largest_rectangle_histogram",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "strictly increasing heights n=4000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 18898,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "capacity one basic behavior",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 40,
+    "output_chars": 8
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "update same key",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 61,
+    "output_chars": 9
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "balanced cache",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 46,
+    "output_chars": 5
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "misses before inserts",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 55,
+    "output_chars": 11
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "small eviction pattern",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 66,
+    "output_chars": 11
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "large capacity linear scans cap=10000, q=20000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 232249,
+    "output_chars": 54448
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "large capacity linear scans cap=15000, q=30000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 362249,
+    "output_chars": 84448
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "large capacity linear scans cap=20000, q=40000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 492249,
+    "output_chars": 114448
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "large capacity linear scans cap=25000, q=50000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 622249,
+    "output_chars": 144448
+  },
+  {
+    "problem_id": "custom_lru_cache_simulation",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "large capacity linear scans cap=30000, q=60000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 752249,
+    "output_chars": 174448
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single node",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 14,
+    "output_chars": 3
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "merge two components",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 54,
+    "output_chars": 6
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "queries without unions",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 34,
+    "output_chars": 8
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "self union and self query",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 44,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "small chain checks",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 64,
+    "output_chars": 6
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "long chain with many expensive queries n=8000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 137675,
+    "output_chars": 3199
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "long chain with many expensive queries n=10000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 172680,
+    "output_chars": 3999
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "long chain with many expensive queries n=12000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 213079,
+    "output_chars": 4799
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "long chain with many expensive queries n=14000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 252479,
+    "output_chars": 5599
+  },
+  {
+    "problem_id": "custom_union_find_connectivity",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "long chain with many expensive queries n=16000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 291879,
+    "output_chars": 6399
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single element updates",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 30,
+    "output_chars": 4
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "range sums only",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 38,
+    "output_chars": 6
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "negative values",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 81,
+    "output_chars": 10
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "build from zero",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 62,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "single index through zero",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 41,
+    "output_chars": 5
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "wide range sums on large array n=12000, q=1200",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 43754,
+    "output_chars": 3811
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "wide range sums on large array n=16000, q=1600",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 58440,
+    "output_chars": 5165
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "wide range sums on large array n=20000, q=2000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 73163,
+    "output_chars": 6488
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "wide range sums on large array n=24000, q=2400",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 87869,
+    "output_chars": 7823
+  },
+  {
+    "problem_id": "custom_fenwick_range_sum",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "wide range sums on large array n=28000, q=2800",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 102578,
+    "output_chars": 9165
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single element",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 5,
+    "output_chars": 2
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "small sample",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 13,
+    "output_chars": 9
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "all equal",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 43,
+    "output_chars": 39
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "strictly decreasing",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 54,
+    "output_chars": 59
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "duplicates around zero",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 26,
+    "output_chars": 23
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "long stream requiring repeated sorting n=5000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 32986,
+    "output_chars": 34999
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "long stream requiring repeated sorting n=6000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 37757,
+    "output_chars": 40450
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "long stream requiring repeated sorting n=7000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 44420,
+    "output_chars": 47036
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "long stream requiring repeated sorting n=8000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 51025,
+    "output_chars": 51682
+  },
+  {
+    "problem_id": "custom_median_of_stream",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "long stream requiring repeated sorting n=9000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 56694,
+    "output_chars": 57465
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single empty list",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 5,
+    "output_chars": 0
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "many singleton lists",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 22,
+    "output_chars": 9
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "negatives and duplicates",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 35,
+    "output_chars": 24
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "all lists empty",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 11,
+    "output_chars": 0
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "all zeros",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 20,
+    "output_chars": 11
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "many lists with massive k=5000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 24450,
+    "output_chars": 11944
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "many lists with massive k=8000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 37450,
+    "output_chars": 16944
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "many lists with massive k=11000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 50451,
+    "output_chars": 21944
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "many lists with massive k=14000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 63951,
+    "output_chars": 27444
+  },
+  {
+    "problem_id": "custom_merge_k_sorted_lists",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "many lists with massive k=17000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 77951,
+    "output_chars": 33444
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single node",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 4,
+    "output_chars": 1
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "simple chain",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 28,
+    "output_chars": 9
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "indirect path better than direct",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 37,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "zero-weight edges",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 34,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "unreachable nodes",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 22,
+    "output_chars": 13
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "dense forward graph for Bellman-Ford n=700",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 17455,
+    "output_chars": 2689
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "dense forward graph for Bellman-Ford n=900",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 21455,
+    "output_chars": 3489
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "dense forward graph for Bellman-Ford n=1100",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 25855,
+    "output_chars": 4389
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "dense forward graph for Bellman-Ford n=1300",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 30655,
+    "output_chars": 5389
+  },
+  {
+    "problem_id": "custom_dijkstra_shortest_path",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "dense forward graph for Bellman-Ford n=1500",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 35455,
+    "output_chars": 6389
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single add and count",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 16,
+    "output_chars": 1
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "nested single-letter expansions",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 61,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "disjoint prefixes",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 42,
+    "output_chars": 5
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "deep prefix chain",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 125,
+    "output_chars": 13
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "repeated identical insertions",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 201,
+    "output_chars": 10
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "many words with many prefix scans adds=10000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 156006,
+    "output_chars": 1999
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "many words with many prefix scans adds=15000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 234006,
+    "output_chars": 2999
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "many words with many prefix scans adds=20000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 312006,
+    "output_chars": 3999
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "many words with many prefix scans adds=25000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 390006,
+    "output_chars": 4999
+  },
+  {
+    "problem_id": "custom_trie_prefix_counts",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "many words with many prefix scans adds=30000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 468006,
+    "output_chars": 5999
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 0,
+    "difficulty": "correctness",
+    "note": "single push min pop",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 17,
+    "output_chars": 1
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 1,
+    "difficulty": "correctness",
+    "note": "increasing pushes then pops",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 43,
+    "output_chars": 5
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 2,
+    "difficulty": "correctness",
+    "note": "negative minima",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 41,
+    "output_chars": 8
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 3,
+    "difficulty": "correctness",
+    "note": "all equal values",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 43,
+    "output_chars": 5
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 4,
+    "difficulty": "correctness",
+    "note": "duplicate minima and pops",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 55,
+    "output_chars": 7
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 5,
+    "difficulty": "anti_bruteforce",
+    "note": "deep stack with many MIN scans pushes=10000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 138900,
+    "output_chars": 19999
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 6,
+    "difficulty": "anti_bruteforce",
+    "note": "deep stack with many MIN scans pushes=15000",
+    "verified": true,
+    "gold_only": false,
+    "input_chars": 213900,
+    "output_chars": 29999
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 7,
+    "difficulty": "anti_bruteforce",
+    "note": "deep stack with many MIN scans pushes=20000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 288900,
+    "output_chars": 39999
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 8,
+    "difficulty": "anti_bruteforce",
+    "note": "deep stack with many MIN scans pushes=25000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 363900,
+    "output_chars": 49999
+  },
+  {
+    "problem_id": "custom_min_stack_operations",
+    "case_index": 9,
+    "difficulty": "anti_bruteforce",
+    "note": "deep stack with many MIN scans pushes=30000",
+    "verified": false,
+    "gold_only": true,
+    "input_chars": 438900,
+    "output_chars": 59999
+  }
+]

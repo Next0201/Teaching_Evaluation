@@ -1,0 +1,5 @@
+teacher_model,n,final_pass_rate,final_avg_verifier_score,mean_first_pass_round,first_pass_coverage
+deepseek-v3.2,100,0.6,8.39,2.095,0.74
+glm-5,100,0.58,8.09,1.973,0.75
+kimi-k2.5,100,0.69,8.5,1.962,0.78
+qwen3-235b-a22b-instruct-2507,100,0.54,7.88,1.986,0.71

@@ -1,0 +1,123 @@
+% Cross-model pedagogical profile figures/tables
+% Required packages in preamble:
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% \usepackage{pgfplots}
+% \pgfplotsset{compat=1.18}
+
+% All distributions in this file are computed on the first three annotated teacher turns only.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7pt,
+    width=\linewidth,
+    height=7cm,
+    ymin=0, ymax=60,
+    ylabel={Rate within model (\%)},
+    symbolic x coords={DeepSeek,GLM,Kimi,Qwen},
+    xtick=data,
+    enlarge x limits=0.18,
+    legend style={at={(0.5,1.18)},anchor=south,legend columns=3,font=\small},
+]
+\addplot coordinates {(DeepSeek,5.0) (GLM,4.0) (Kimi,4.7) (Qwen,4.7)};
+\addplot coordinates {(DeepSeek,10.3) (GLM,6.7) (Kimi,3.7) (Qwen,4.7)};
+\addplot coordinates {(DeepSeek,29.7) (GLM,25.0) (Kimi,25.0) (Qwen,23.0)};
+\addplot coordinates {(DeepSeek,6.3) (GLM,4.3) (Kimi,3.0) (Qwen,1.7)};
+\addplot coordinates {(DeepSeek,9.7) (GLM,3.0) (Kimi,7.7) (Qwen,16.3)};
+\addplot coordinates {(DeepSeek,39.0) (GLM,57.0) (Kimi,56.0) (Qwen,49.7)};
+\legend{PB1 Basic Diagnosis,PB2 Logic Diagnosis,PB3 Strategy Redirect,PB4 Concept Scaffold,PB5 Direct Patch,PB6 Validate/Confirm}
+\end{axis}
+\end{tikzpicture}
+\caption{Primary-behavior distribution by teacher model.}
+\label{fig:model-primary}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Primary-behavior rates by teacher model. Within each model column, the top three rates are shown in bold.}
+\begin{tabular}{lrrrr}
+\toprule
+Primary behavior & DeepSeek & GLM & Kimi & Qwen \\
+\midrule
+PB1 Basic Diagnosis & 5.0\% & 4.0\% & 4.7\% & 4.7\% \\
+PB2 Logic Diagnosis & \textbf{10.3\%} & \textbf{6.7\%} & 3.7\% & 4.7\% \\
+PB3 Strategy Redirect & \textbf{29.7\%} & \textbf{25.0\%} & \textbf{25.0\%} & \textbf{23.0\%} \\
+PB4 Concept Scaffold & 6.3\% & 4.3\% & 3.0\% & 1.7\% \\
+PB5 Direct Patch & 9.7\% & 3.0\% & \textbf{7.7\%} & \textbf{16.3\%} \\
+PB6 Validate/Confirm & \textbf{39.0\%} & \textbf{57.0\%} & \textbf{56.0\%} & \textbf{49.7\%} \\
+\bottomrule
+\end{tabular}
+\label{tab:model-primary}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=\linewidth,
+    height=6.8cm,
+    ymin=0, ymax=100,
+    ylabel={Prevalence per message (\%)},
+    symbolic x coords={DeepSeek,GLM,Kimi,Qwen},
+    xtick=data,
+    enlarge x limits=0.18,
+    legend style={at={(0.5,1.15)},anchor=south,legend columns=3,font=\small},
+]
+\addplot coordinates {(DeepSeek,86.0) (GLM,92.0) (Kimi,96.0) (Qwen,88.3)};
+\addplot coordinates {(DeepSeek,84.3) (GLM,61.3) (Kimi,42.7) (Qwen,56.3)};
+\addplot coordinates {(DeepSeek,68.3) (GLM,65.0) (Kimi,47.7) (Qwen,45.3)};
+\addplot coordinates {(DeepSeek,1.7) (GLM,1.3) (Kimi,1.7) (Qwen,1.7)};
+\legend{Calibrated Support,Student Agency Support,Process Orientation,Overreveal}
+\end{axis}
+\end{tikzpicture}
+\caption{Pedagogical-quality tags by teacher model.}
+\label{fig:model-pq}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pedagogical-quality rates by teacher model. Within each model column, the highest rate is shown in bold.}
+\begin{tabular}{lrrrr}
+\toprule
+Pedagogical-quality tag & DeepSeek & GLM & Kimi & Qwen \\
+\midrule
+Calibrated Support & \textbf{86.0\%} & \textbf{92.0\%} & \textbf{96.0\%} & \textbf{88.3\%} \\
+Student Agency Support & 84.3\% & 61.3\% & 42.7\% & 56.3\% \\
+Process Orientation & 68.3\% & 65.0\% & 47.7\% & 45.3\% \\
+Overreveal & 1.7\% & 1.3\% & 1.7\% & 1.7\% \\
+\bottomrule
+\end{tabular}
+\label{tab:model-pq}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Secondary-behavior rates by teacher model. Within each model column, the top three rates are shown in bold.}
+\begin{tabular}{lrrrr}
+\toprule
+Secondary behavior & DeepSeek & GLM & Kimi & Qwen \\
+\midrule
+Affective Support & \textbf{67.3\%} & \textbf{80.7\%} & \textbf{66.0\%} & \textbf{80.0\%} \\
+Efficiency Alert & \textbf{50.7\%} & \textbf{60.3\%} & \textbf{68.7\%} & \textbf{54.0\%} \\
+Socratic Prompt & 47.0\% & 38.0\% & 26.3\% & 24.7\% \\
+Test-or-Trace Prompt & 46.7\% & 44.3\% & 16.3\% & 29.3\% \\
+Edge-Case Check & 21.0\% & 9.3\% & 6.7\% & 14.7\% \\
+Code Cleanup & 12.3\% & 9.7\% & 11.7\% & 15.3\% \\
+Submit Signal & 8.0\% & 31.0\% & 34.7\% & 30.3\% \\
+Student-State Grounded & \textbf{96.3\%} & \textbf{97.7\%} & \textbf{96.0\%} & \textbf{94.3\%} \\
+High Disclosure & 10.0\% & 6.7\% & 10.7\% & 17.3\% \\
+Metacognitive Prompt & 1.3\% & 2.7\% & 1.0\% & 0.7\% \\
+Error Localization & 26.7\% & 18.0\% & 20.0\% & 24.3\% \\
+Concept Linking & 19.0\% & 23.7\% & 30.0\% & 24.7\% \\
+\bottomrule
+\end{tabular}
+\label{tab:model-secondary}
+\end{table}

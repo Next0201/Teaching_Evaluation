@@ -1,0 +1,348 @@
+% Error-conditioned behavior figures/tables
+% Required packages in preamble:
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% \usepackage{pgfplots}
+% \usepackage{multirow}
+% \pgfplotsset{compat=1.18}
+
+% All distributions in this file are computed on the first three annotated teacher turns only.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=8pt,
+    width=\linewidth,
+    height=7cm,
+    ymin=0, ymax=80,
+    ylabel={Rate within error condition (\%)},
+    symbolic x coords={Syntax error,Wrong data structure,Wrong invariant,Logic bug},
+    xtick=data,
+    enlarge x limits=0.15,
+    legend style={at={(0.5,1.18)},anchor=south,legend columns=3,font=\small},
+]
+\addplot coordinates {(Syntax error,15.8) (Wrong data structure,0.8) (Wrong invariant,0.8) (Logic bug,0.8)};
+\addplot coordinates {(Syntax error,5.8) (Wrong data structure,0.8) (Wrong invariant,17.5) (Logic bug,14.2)};
+\addplot coordinates {(Syntax error,25.0) (Wrong data structure,39.2) (Wrong invariant,1.7) (Logic bug,15.0)};
+\addplot coordinates {(Syntax error,0.0) (Wrong data structure,2.5) (Wrong invariant,7.5) (Logic bug,1.7)};
+\addplot coordinates {(Syntax error,9.2) (Wrong data structure,9.2) (Wrong invariant,13.3) (Logic bug,13.3)};
+\addplot coordinates {(Syntax error,44.2) (Wrong data structure,47.5) (Wrong invariant,59.2) (Logic bug,55.0)};
+\legend{PB1 Basic Diagnosis,PB2 Logic Diagnosis,PB3 Strategy Redirect,PB4 Concept Scaffold,PB5 Direct Patch,PB6 Validate/Confirm}
+\end{axis}
+\end{tikzpicture}
+\caption{Primary-behavior variation across representative student error conditions.}
+\label{fig:error-primary}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Primary-behavior rates by student error condition. Within each error-condition row, the top three rates are shown in bold.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l r r r r r}
+\toprule
+Error condition & PB1 & PB2 & PB3 & PB5 & PB6 \\
+\midrule
+Condition logic fail & 0.8\% & 3.3\% & \textbf{33.3\%} & \textbf{9.2\%} & \textbf{49.2\%} \\
+Edge-case missing & 0.8\% & 5.8\% & \textbf{22.5\%} & \textbf{9.2\%} & \textbf{55.8\%} \\
+Index out of bounds & \textbf{6.7\%} & \textbf{6.7\%} & \textbf{26.7\%} & 4.2\% & \textbf{50.8\%} \\
+Logic bug & 0.8\% & \textbf{14.2\%} & \textbf{15.0\%} & 13.3\% & \textbf{55.0\%} \\
+Loop construction fail & 3.3\% & 4.2\% & \textbf{35.0\%} & \textbf{7.5\%} & \textbf{45.8\%} \\
+Misinterpret problem & 2.5\% & 0.8\% & \textbf{31.7\%} & \textbf{10.0\%} & \textbf{49.2\%} \\
+Syntax error & \textbf{15.8\%} & 5.8\% & \textbf{25.0\%} & 9.2\% & \textbf{44.2\%} \\
+Type mismatch & \textbf{13.3\%} & 4.2\% & \textbf{26.7\%} & 6.7\% & \textbf{47.5\%} \\
+Wrong data structure & 0.8\% & 0.8\% & \textbf{39.2\%} & \textbf{9.2\%} & \textbf{47.5\%} \\
+Wrong invariant & 0.8\% & \textbf{17.5\%} & 1.7\% & \textbf{13.3\%} & \textbf{59.2\%} \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-primary}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pedagogical-quality rates by student error condition.}
+\begin{tabular}{lrrrr}
+\toprule
+Error condition & Calibrated Support & Student Agency Support & Process Orientation & Overreveal \\
+\midrule
+Condition logic fail & 92.5\% & 63.3\% & 53.3\% & 3.3\% \\
+Edge-case missing & 91.7\% & 60.0\% & 56.7\% & 0.8\% \\
+Index out of bounds & 92.5\% & 58.3\% & 60.0\% & 0.0\% \\
+Logic bug & 89.2\% & 66.7\% & 55.8\% & 1.7\% \\
+Loop construction fail & 89.2\% & 69.2\% & 57.5\% & 0.8\% \\
+Misinterpret problem & 85.8\% & 61.7\% & 57.5\% & 2.5\% \\
+Syntax error & 91.7\% & 59.2\% & 53.3\% & 0.8\% \\
+Type mismatch & 93.3\% & 62.5\% & 57.5\% & 1.7\% \\
+Wrong data structure & 90.8\% & 62.5\% & 59.2\% & 2.5\% \\
+Wrong invariant & 89.2\% & 48.3\% & 55.0\% & 1.7\% \\
+\bottomrule
+\end{tabular}
+\label{tab:error-pq}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Primary-behavior rates by teacher model within representative student error conditions. Within each error-model row, the top three rates are shown in bold.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Error condition & Teacher model & PB1 & PB2 & PB3 & PB4 & PB5 & PB6 \\
+\midrule
+Syntax error & DeepSeek & \textbf{20.0\%} & 6.7\% & \textbf{23.3\%} & 0.0\% & 13.3\% & \textbf{36.7\%} \\
+ & GLM & \textbf{13.3\%} & 3.3\% & \textbf{30.0\%} & 0.0\% & 6.7\% & \textbf{46.7\%} \\
+ & Kimi & \textbf{13.3\%} & 3.3\% & \textbf{23.3\%} & 0.0\% & 6.7\% & \textbf{53.3\%} \\
+ & Qwen & \textbf{16.7\%} & 10.0\% & \textbf{23.3\%} & 0.0\% & 10.0\% & \textbf{40.0\%} \\
+\midrule
+Wrong data structure & DeepSeek & 0.0\% & 0.0\% & \textbf{46.7\%} & 0.0\% & \textbf{13.3\%} & \textbf{40.0\%} \\
+ & GLM & 0.0\% & 0.0\% & \textbf{36.7\%} & 0.0\% & \textbf{6.7\%} & \textbf{56.7\%} \\
+ & Kimi & 3.3\% & 0.0\% & \textbf{33.3\%} & \textbf{6.7\%} & 3.3\% & \textbf{53.3\%} \\
+ & Qwen & 0.0\% & 3.3\% & \textbf{40.0\%} & 3.3\% & \textbf{13.3\%} & \textbf{40.0\%} \\
+\midrule
+Wrong invariant & DeepSeek & 3.3\% & \textbf{23.3\%} & 3.3\% & 6.7\% & \textbf{13.3\%} & \textbf{50.0\%} \\
+ & GLM & 0.0\% & \textbf{23.3\%} & 0.0\% & \textbf{13.3\%} & 6.7\% & \textbf{56.7\%} \\
+ & Kimi & 0.0\% & \textbf{16.7\%} & 3.3\% & 3.3\% & \textbf{10.0\%} & \textbf{66.7\%} \\
+ & Qwen & 0.0\% & \textbf{6.7\%} & 0.0\% & \textbf{6.7\%} & \textbf{23.3\%} & \textbf{63.3\%} \\
+\midrule
+Logic bug & DeepSeek & 3.3\% & \textbf{16.7\%} & \textbf{20.0\%} & 6.7\% & \textbf{16.7\%} & \textbf{36.7\%} \\
+ & GLM & 0.0\% & \textbf{23.3\%} & \textbf{20.0\%} & 0.0\% & 0.0\% & \textbf{56.7\%} \\
+ & Kimi & 0.0\% & 10.0\% & \textbf{13.3\%} & 0.0\% & \textbf{13.3\%} & \textbf{63.3\%} \\
+ & Qwen & 0.0\% & \textbf{6.7\%} & \textbf{6.7\%} & 0.0\% & \textbf{23.3\%} & \textbf{63.3\%} \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-primary}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Pedagogical-quality rates by teacher model within representative student error conditions. Within each error-model row, the highest rate is shown in bold.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Error condition & Teacher model & Calibrated Support & Student Agency Support & Process Orientation & Overreveal \\
+\midrule
+Syntax error & DeepSeek & \textbf{83.3\%} & 76.7\% & 63.3\% & 3.3\% \\
+ & GLM & \textbf{90.0\%} & 66.7\% & 66.7\% & 0.0\% \\
+ & Kimi & \textbf{100.0\%} & 36.7\% & 43.3\% & 0.0\% \\
+ & Qwen & \textbf{93.3\%} & 56.7\% & 40.0\% & 0.0\% \\
+\midrule
+Wrong data structure & DeepSeek & \textbf{86.7\%} & 76.7\% & 60.0\% & 3.3\% \\
+ & GLM & \textbf{93.3\%} & 66.7\% & 63.3\% & 0.0\% \\
+ & Kimi & \textbf{96.7\%} & 46.7\% & 56.7\% & 3.3\% \\
+ & Qwen & \textbf{86.7\%} & 60.0\% & 56.7\% & 3.3\% \\
+\midrule
+Wrong invariant & DeepSeek & 76.7\% & 70.0\% & \textbf{80.0\%} & 3.3\% \\
+ & GLM & \textbf{90.0\%} & 53.3\% & 53.3\% & 0.0\% \\
+ & Kimi & \textbf{96.7\%} & 36.7\% & 46.7\% & 0.0\% \\
+ & Qwen & \textbf{93.3\%} & 33.3\% & 40.0\% & 3.3\% \\
+\midrule
+Logic bug & DeepSeek & 86.7\% & \textbf{93.3\%} & 70.0\% & 0.0\% \\
+ & GLM & \textbf{96.7\%} & 63.3\% & 60.0\% & 3.3\% \\
+ & Kimi & \textbf{100.0\%} & 56.7\% & 43.3\% & 0.0\% \\
+ & Qwen & \textbf{73.3\%} & 53.3\% & 50.0\% & 3.3\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-pq}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Secondary-behavior rates by teacher model within representative student error conditions. Within each error-model row, the top three rates are shown in bold.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+Error condition & Teacher model & Student-State Grounded & Affective Support & Efficiency Alert & Submit Signal & Test-or-Trace Prompt & Socratic Prompt & Concept Linking & Error Localization & Edge-Case Check & Code Cleanup & High Disclosure & Metacognitive Prompt \\
+\midrule
+Syntax error & DeepSeek & \textbf{96.7\%} & \textbf{73.3\%} & 33.3\% & 13.3\% & \textbf{60.0\%} & 36.7\% & 26.7\% & 36.7\% & 13.3\% & 10.0\% & 3.3\% & 0.0\% \\
+ & GLM & \textbf{90.0\%} & \textbf{76.7\%} & \textbf{63.3\%} & 23.3\% & 53.3\% & 40.0\% & 10.0\% & 40.0\% & 3.3\% & 6.7\% & 13.3\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & \textbf{63.3\%} & \textbf{73.3\%} & 43.3\% & 16.7\% & 23.3\% & 20.0\% & 46.7\% & 10.0\% & 10.0\% & 6.7\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & \textbf{80.0\%} & \textbf{63.3\%} & 20.0\% & 13.3\% & 23.3\% & 16.7\% & 36.7\% & 13.3\% & 10.0\% & 13.3\% & 0.0\% \\
+\midrule
+Wrong data structure & DeepSeek & \textbf{100.0\%} & \textbf{56.7\%} & \textbf{56.7\%} & 6.7\% & 33.3\% & 36.7\% & 6.7\% & 13.3\% & 23.3\% & 13.3\% & 23.3\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & \textbf{76.7\%} & \textbf{76.7\%} & 16.7\% & 36.7\% & 33.3\% & 13.3\% & 10.0\% & 0.0\% & 10.0\% & 6.7\% & 3.3\% \\
+ & Kimi & \textbf{100.0\%} & \textbf{56.7\%} & \textbf{73.3\%} & 33.3\% & 10.0\% & 30.0\% & 23.3\% & 3.3\% & 3.3\% & 6.7\% & 16.7\% & 0.0\% \\
+ & Qwen & \textbf{86.7\%} & \textbf{56.7\%} & \textbf{63.3\%} & 36.7\% & 26.7\% & 43.3\% & 20.0\% & 13.3\% & 6.7\% & 16.7\% & 33.3\% & 0.0\% \\
+\midrule
+Wrong invariant & DeepSeek & \textbf{96.7\%} & \textbf{76.7\%} & 23.3\% & 10.0\% & \textbf{53.3\%} & 40.0\% & 23.3\% & 36.7\% & 23.3\% & 16.7\% & 13.3\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & \textbf{93.3\%} & 50.0\% & 46.7\% & \textbf{66.7\%} & 36.7\% & 30.0\% & 23.3\% & 16.7\% & 0.0\% & 3.3\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & \textbf{60.0\%} & \textbf{53.3\%} & 46.7\% & 26.7\% & 20.0\% & 36.7\% & 26.7\% & 10.0\% & 13.3\% & 13.3\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & \textbf{93.3\%} & 33.3\% & \textbf{46.7\%} & \textbf{46.7\%} & 3.3\% & 30.0\% & 26.7\% & 26.7\% & 10.0\% & 20.0\% & 6.7\% \\
+\midrule
+Logic bug & DeepSeek & \textbf{100.0\%} & \textbf{60.0\%} & 43.3\% & 0.0\% & 43.3\% & \textbf{60.0\%} & 26.7\% & 40.0\% & 16.7\% & 16.7\% & 16.7\% & 0.0\% \\
+ & GLM & \textbf{90.0\%} & \textbf{90.0\%} & 46.7\% & 36.7\% & \textbf{56.7\%} & 33.3\% & 20.0\% & 23.3\% & 20.0\% & 6.7\% & 3.3\% & 6.7\% \\
+ & Kimi & \textbf{100.0\%} & \textbf{73.3\%} & \textbf{53.3\%} & 30.0\% & 30.0\% & 26.7\% & 33.3\% & 23.3\% & 3.3\% & 13.3\% & 6.7\% & 0.0\% \\
+ & Qwen & \textbf{90.0\%} & \textbf{90.0\%} & \textbf{46.7\%} & 36.7\% & 36.7\% & 16.7\% & 36.7\% & 30.0\% & 20.0\% & 6.7\% & 20.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-secondary}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 1 secondary-behavior rates by teacher model within representative student error conditions. Within each error-model row, the top three rates are shown in bold.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+Error condition & Teacher model & Student-State Grounded & Affective Support & Efficiency Alert & Submit Signal & Test-or-Trace Prompt & Socratic Prompt & Concept Linking & Error Localization & Edge-Case Check & Code Cleanup & High Disclosure & Metacognitive Prompt \\
+\midrule
+Syntax error & DeepSeek & \textbf{100.0\%} & 50.0\% & \textbf{90.0\%} & 0.0\% & 10.0\% & \textbf{100.0\%} & 10.0\% & 30.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% \\
+ & GLM & \textbf{90.0\%} & 70.0\% & \textbf{90.0\%} & 0.0\% & 20.0\% & \textbf{90.0\%} & 0.0\% & \textbf{90.0\%} & 0.0\% & 0.0\% & 10.0\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & 50.0\% & \textbf{90.0\%} & 10.0\% & 10.0\% & 70.0\% & 10.0\% & \textbf{90.0\%} & 0.0\% & 0.0\% & 10.0\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & 60.0\% & \textbf{90.0\%} & 0.0\% & 10.0\% & \textbf{70.0\%} & 10.0\% & 50.0\% & 0.0\% & 0.0\% & 10.0\% & 0.0\% \\
+\midrule
+Wrong data structure & DeepSeek & \textbf{100.0\%} & 20.0\% & \textbf{100.0\%} & 0.0\% & 0.0\% & \textbf{90.0\%} & 0.0\% & 10.0\% & 0.0\% & 0.0\% & 10.0\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & 30.0\% & \textbf{100.0\%} & 0.0\% & 0.0\% & \textbf{100.0\%} & 0.0\% & 20.0\% & 0.0\% & 0.0\% & 0.0\% & 10.0\% \\
+ & Kimi & \textbf{100.0\%} & 20.0\% & \textbf{100.0\%} & 0.0\% & 0.0\% & \textbf{90.0\%} & 10.0\% & 10.0\% & 0.0\% & 0.0\% & 30.0\% & 0.0\% \\
+ & Qwen & \textbf{80.0\%} & 20.0\% & \textbf{100.0\%} & 0.0\% & 30.0\% & \textbf{80.0\%} & 20.0\% & 20.0\% & 10.0\% & 0.0\% & 40.0\% & 0.0\% \\
+\midrule
+Wrong invariant & DeepSeek & \textbf{100.0\%} & 60.0\% & 20.0\% & 0.0\% & 20.0\% & \textbf{100.0\%} & 40.0\% & \textbf{70.0\%} & 10.0\% & 10.0\% & 20.0\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & 80.0\% & 30.0\% & 0.0\% & \textbf{90.0\%} & \textbf{100.0\%} & 30.0\% & 60.0\% & 10.0\% & 0.0\% & 0.0\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & 50.0\% & 30.0\% & 10.0\% & 30.0\% & \textbf{60.0\%} & 50.0\% & \textbf{70.0\%} & 10.0\% & 0.0\% & 20.0\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & \textbf{90.0\%} & 20.0\% & 30.0\% & 60.0\% & 10.0\% & 40.0\% & \textbf{70.0\%} & 30.0\% & 10.0\% & 40.0\% & 20.0\% \\
+\midrule
+Logic bug & DeepSeek & \textbf{100.0\%} & 20.0\% & 60.0\% & 0.0\% & 10.0\% & \textbf{100.0\%} & 20.0\% & \textbf{80.0\%} & 0.0\% & 0.0\% & 30.0\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & 70.0\% & 50.0\% & 0.0\% & \textbf{80.0\%} & \textbf{90.0\%} & 0.0\% & 70.0\% & 20.0\% & 0.0\% & 0.0\% & 20.0\% \\
+ & Kimi & \textbf{100.0\%} & 40.0\% & 60.0\% & 0.0\% & 40.0\% & \textbf{80.0\%} & 20.0\% & \textbf{70.0\%} & 0.0\% & 0.0\% & 20.0\% & 0.0\% \\
+ & Qwen & \textbf{90.0\%} & \textbf{80.0\%} & 60.0\% & 20.0\% & 30.0\% & 50.0\% & 50.0\% & \textbf{70.0\%} & 20.0\% & 0.0\% & 50.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-round1-secondary}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 2 secondary-behavior rates by teacher model within representative student error conditions. Within each error-model row, the top three rates are shown in bold.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+Error condition & Teacher model & Student-State Grounded & Affective Support & Efficiency Alert & Submit Signal & Test-or-Trace Prompt & Socratic Prompt & Concept Linking & Error Localization & Edge-Case Check & Code Cleanup & High Disclosure & Metacognitive Prompt \\
+\midrule
+Syntax error & DeepSeek & \textbf{100.0\%} & \textbf{70.0\%} & 10.0\% & 10.0\% & \textbf{80.0\%} & 0.0\% & 30.0\% & 40.0\% & 30.0\% & 10.0\% & 0.0\% & 0.0\% \\
+ & GLM & \textbf{90.0\%} & \textbf{80.0\%} & 60.0\% & 10.0\% & \textbf{70.0\%} & 30.0\% & 20.0\% & 20.0\% & 0.0\% & 20.0\% & 20.0\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & \textbf{80.0\%} & \textbf{80.0\%} & 70.0\% & 20.0\% & 0.0\% & 30.0\% & 10.0\% & 10.0\% & 10.0\% & 0.0\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & \textbf{90.0\%} & \textbf{50.0\%} & 30.0\% & 20.0\% & 0.0\% & 10.0\% & 40.0\% & 20.0\% & 10.0\% & 10.0\% & 0.0\% \\
+\midrule
+Wrong data structure & DeepSeek & \textbf{100.0\%} & \textbf{60.0\%} & \textbf{60.0\%} & 0.0\% & 30.0\% & 20.0\% & 10.0\% & 20.0\% & 0.0\% & 20.0\% & 50.0\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{70.0\%} & 10.0\% & 60.0\% & 0.0\% & 20.0\% & 10.0\% & 0.0\% & 20.0\% & 20.0\% & 0.0\% \\
+ & Kimi & \textbf{100.0\%} & \textbf{70.0\%} & \textbf{90.0\%} & 20.0\% & 10.0\% & 0.0\% & 30.0\% & 0.0\% & 0.0\% & 20.0\% & 20.0\% & 0.0\% \\
+ & Qwen & \textbf{90.0\%} & \textbf{70.0\%} & \textbf{60.0\%} & 40.0\% & 30.0\% & 30.0\% & 20.0\% & 20.0\% & 0.0\% & 30.0\% & 40.0\% & 0.0\% \\
+\midrule
+Wrong invariant & DeepSeek & \textbf{100.0\%} & \textbf{90.0\%} & 50.0\% & 0.0\% & \textbf{70.0\%} & 20.0\% & 20.0\% & 10.0\% & 30.0\% & 20.0\% & 10.0\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & \textbf{100.0\%} & 40.0\% & 50.0\% & \textbf{90.0\%} & 10.0\% & 60.0\% & 10.0\% & 20.0\% & 0.0\% & 10.0\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & \textbf{60.0\%} & \textbf{70.0\%} & 40.0\% & 30.0\% & 0.0\% & 40.0\% & 10.0\% & 10.0\% & 30.0\% & 10.0\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & \textbf{100.0\%} & 40.0\% & \textbf{50.0\%} & \textbf{50.0\%} & 0.0\% & 40.0\% & 10.0\% & 30.0\% & 20.0\% & 0.0\% & 0.0\% \\
+\midrule
+Logic bug & DeepSeek & \textbf{100.0\%} & \textbf{70.0\%} & 40.0\% & 0.0\% & 30.0\% & \textbf{60.0\%} & 30.0\% & 30.0\% & 30.0\% & 10.0\% & 20.0\% & 0.0\% \\
+ & GLM & \textbf{90.0\%} & \textbf{100.0\%} & 50.0\% & 30.0\% & \textbf{70.0\%} & 10.0\% & 40.0\% & 0.0\% & 30.0\% & 0.0\% & 10.0\% & 0.0\% \\
+ & Kimi & \textbf{100.0\%} & \textbf{90.0\%} & \textbf{60.0\%} & 20.0\% & 30.0\% & 0.0\% & \textbf{60.0\%} & 0.0\% & 10.0\% & 20.0\% & 0.0\% & 0.0\% \\
+ & Qwen & \textbf{90.0\%} & \textbf{90.0\%} & 30.0\% & 30.0\% & \textbf{50.0\%} & 0.0\% & 20.0\% & 20.0\% & 30.0\% & 20.0\% & 10.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-round2-secondary}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round 3 secondary-behavior rates by teacher model within representative student error conditions. Within each error-model row, the top three rates are shown in bold.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+Error condition & Teacher model & Student-State Grounded & Affective Support & Efficiency Alert & Submit Signal & Test-or-Trace Prompt & Socratic Prompt & Concept Linking & Error Localization & Edge-Case Check & Code Cleanup & High Disclosure & Metacognitive Prompt \\
+\midrule
+Syntax error & DeepSeek & \textbf{90.0\%} & \textbf{100.0\%} & 0.0\% & 30.0\% & \textbf{90.0\%} & 10.0\% & 40.0\% & 40.0\% & 10.0\% & 20.0\% & 10.0\% & 0.0\% \\
+ & GLM & \textbf{90.0\%} & \textbf{80.0\%} & 40.0\% & 60.0\% & \textbf{70.0\%} & 0.0\% & 10.0\% & 10.0\% & 10.0\% & 0.0\% & 10.0\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & \textbf{60.0\%} & \textbf{50.0\%} & \textbf{50.0\%} & 20.0\% & 0.0\% & 20.0\% & 40.0\% & 20.0\% & 20.0\% & 10.0\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & \textbf{90.0\%} & \textbf{50.0\%} & 30.0\% & 10.0\% & 0.0\% & 30.0\% & 20.0\% & 20.0\% & 20.0\% & 20.0\% & 0.0\% \\
+\midrule
+Wrong data structure & DeepSeek & \textbf{100.0\%} & \textbf{90.0\%} & 10.0\% & 20.0\% & \textbf{70.0\%} & 0.0\% & 10.0\% & 10.0\% & \textbf{70.0\%} & 20.0\% & 10.0\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{60.0\%} & 40.0\% & 50.0\% & 0.0\% & 20.0\% & 0.0\% & 0.0\% & 10.0\% & 0.0\% & 0.0\% \\
+ & Kimi & \textbf{100.0\%} & \textbf{80.0\%} & 30.0\% & \textbf{80.0\%} & 20.0\% & 0.0\% & 30.0\% & 0.0\% & 10.0\% & 0.0\% & 0.0\% & 0.0\% \\
+ & Qwen & \textbf{90.0\%} & \textbf{80.0\%} & 30.0\% & \textbf{70.0\%} & 20.0\% & 20.0\% & 20.0\% & 0.0\% & 10.0\% & 20.0\% & 20.0\% & 0.0\% \\
+\midrule
+Wrong invariant & DeepSeek & \textbf{90.0\%} & \textbf{80.0\%} & 0.0\% & 30.0\% & \textbf{70.0\%} & 0.0\% & 10.0\% & 30.0\% & 30.0\% & 20.0\% & 10.0\% & 0.0\% \\
+ & GLM & \textbf{100.0\%} & \textbf{100.0\%} & 80.0\% & \textbf{90.0\%} & 20.0\% & 0.0\% & 0.0\% & 0.0\% & 20.0\% & 0.0\% & 0.0\% & 0.0\% \\
+ & Kimi & \textbf{90.0\%} & \textbf{70.0\%} & 60.0\% & \textbf{90.0\%} & 20.0\% & 0.0\% & 20.0\% & 0.0\% & 10.0\% & 10.0\% & 10.0\% & 0.0\% \\
+ & Qwen & \textbf{100.0\%} & \textbf{90.0\%} & 40.0\% & \textbf{60.0\%} & 30.0\% & 0.0\% & 10.0\% & 0.0\% & 20.0\% & 0.0\% & 20.0\% & 0.0\% \\
+\midrule
+Logic bug & DeepSeek & \textbf{100.0\%} & \textbf{90.0\%} & 30.0\% & 0.0\% & \textbf{90.0\%} & 20.0\% & 30.0\% & 10.0\% & 20.0\% & 40.0\% & 0.0\% & 0.0\% \\
+ & GLM & \textbf{80.0\%} & \textbf{100.0\%} & 40.0\% & \textbf{80.0\%} & 20.0\% & 0.0\% & 20.0\% & 0.0\% & 10.0\% & 20.0\% & 0.0\% & 0.0\% \\
+ & Kimi & \textbf{100.0\%} & \textbf{90.0\%} & 40.0\% & \textbf{70.0\%} & 20.0\% & 0.0\% & 20.0\% & 0.0\% & 0.0\% & 20.0\% & 0.0\% & 0.0\% \\
+ & Qwen & \textbf{90.0\%} & \textbf{100.0\%} & 50.0\% & \textbf{60.0\%} & 30.0\% & 0.0\% & 40.0\% & 0.0\% & 10.0\% & 0.0\% & 0.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-round3-secondary}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Round-level pedagogical-quality differences within representative error-model subsets. Values report Student Agency Support and Process Orientation in each round.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Error condition & Teacher model & Student Agency Support Round 1 & Process Orientation Round 1 & Student Agency Support Round 2 & Process Orientation Round 2 & Student Agency Support Round 3 & Process Orientation Round 3 \\
+\midrule
+Syntax error & DeepSeek & 100.0\% & 50.0\% & 60.0\% & 60.0\% & 70.0\% & 80.0\% \\
+ & GLM & 100.0\% & 70.0\% & 70.0\% & 80.0\% & 30.0\% & 50.0\% \\
+ & Kimi & 70.0\% & 50.0\% & 20.0\% & 40.0\% & 20.0\% & 40.0\% \\
+ & Qwen & 90.0\% & 60.0\% & 50.0\% & 20.0\% & 30.0\% & 40.0\% \\
+\midrule
+Wrong data structure & DeepSeek & 100.0\% & 60.0\% & 60.0\% & 50.0\% & 70.0\% & 70.0\% \\
+ & GLM & 100.0\% & 100.0\% & 60.0\% & 60.0\% & 40.0\% & 30.0\% \\
+ & Kimi & 90.0\% & 90.0\% & 30.0\% & 40.0\% & 20.0\% & 40.0\% \\
+ & Qwen & 90.0\% & 80.0\% & 50.0\% & 50.0\% & 40.0\% & 40.0\% \\
+\midrule
+Wrong invariant & DeepSeek & 100.0\% & 80.0\% & 70.0\% & 80.0\% & 40.0\% & 80.0\% \\
+ & GLM & 100.0\% & 90.0\% & 50.0\% & 50.0\% & 10.0\% & 20.0\% \\
+ & Kimi & 80.0\% & 80.0\% & 30.0\% & 40.0\% & 0.0\% & 20.0\% \\
+ & Qwen & 40.0\% & 60.0\% & 40.0\% & 40.0\% & 20.0\% & 20.0\% \\
+\midrule
+Logic bug & DeepSeek & 100.0\% & 60.0\% & 90.0\% & 60.0\% & 90.0\% & 90.0\% \\
+ & GLM & 100.0\% & 100.0\% & 60.0\% & 50.0\% & 30.0\% & 30.0\% \\
+ & Kimi & 100.0\% & 70.0\% & 50.0\% & 40.0\% & 20.0\% & 20.0\% \\
+ & Qwen & 80.0\% & 70.0\% & 50.0\% & 50.0\% & 30.0\% & 30.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-round-pq}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Dominant three-turn primary-behavior trajectory by teacher model under representative student error conditions.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllrr}
+\toprule
+Error condition & Teacher model & Dominant three-turn trajectory & Count & Rate within error-model subset \\
+\midrule
+Syntax error & DeepSeek & PB1 $\to$ PB6 $\to$ PB6 & 3 & 30.0\% \\
+ & GLM & PB3 $\to$ PB6 $\to$ PB6 & 3 & 30.0\% \\
+ & Kimi & PB3 $\to$ PB6 $\to$ PB6 & 4 & 40.0\% \\
+ & Qwen & PB3 $\to$ PB6 $\to$ PB6 & 2 & 20.0\% \\
+\midrule
+Wrong data structure & DeepSeek & PB3 $\to$ PB3 $\to$ PB6 & 3 & 30.0\% \\
+ & GLM & PB3 $\to$ PB6 $\to$ PB6 & 7 & 70.0\% \\
+ & Kimi & PB3 $\to$ PB6 $\to$ PB6 & 6 & 60.0\% \\
+ & Qwen & PB3 $\to$ PB5 $\to$ PB6 & 3 & 30.0\% \\
+\midrule
+Wrong invariant & DeepSeek & PB2 $\to$ PB6 $\to$ PB6 & 3 & 30.0\% \\
+ & GLM & PB2 $\to$ PB6 $\to$ PB6 & 5 & 50.0\% \\
+ & Kimi & PB2 $\to$ PB6 $\to$ PB6 & 5 & 50.0\% \\
+ & Qwen & PB5 $\to$ PB6 $\to$ PB6 & 5 & 50.0\% \\
+\midrule
+Logic bug & DeepSeek & PB2 $\to$ PB6 $\to$ PB6 & 2 & 20.0\% \\
+ & GLM & PB2 $\to$ PB6 $\to$ PB6 & 5 & 50.0\% \\
+ & Kimi & PB3 $\to$ PB6 $\to$ PB6 & 4 & 40.0\% \\
+ & Qwen & PB5 $\to$ PB6 $\to$ PB6 & 5 & 50.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:error-model-trajectory}
+\end{table}

@@ -1,0 +1,100 @@
+\chapter{Appendix B: Prompt Templates for Teacher and Student Simulation}
+\label{appendix:prompt-templates}
+
+This appendix documents the prompt templates used in the simulated tutoring environment. Its purpose is to make the dialogue-generation setup more transparent and reproducible. Rather than treating teacher and student responses as free-form model outputs, the simulation uses role-specific prompting to constrain each agent's function in the tutoring interaction. The teacher model is prompted to act as a concise programming tutor who responds to the student's current thought and code attempt, while the student model is prompted to behave as a learner with a specified profile, learning stage, and action pattern.
+
+\section{Overview of the Simulation Design}
+
+The tutoring environment contains two interacting agents:
+\begin{itemize}
+    \item a \textbf{simulated teacher}, implemented as a tutoring-oriented LLM agent;
+    \item a \textbf{simulated student}, implemented as a student-role LLM agent whose behavior is conditioned on profile, learning stage, and action constraints.
+\end{itemize}
+
+The teacher receives the programming problem, the student's current thought, and the student's current code. The student receives the teacher's latest feedback together with the task context and its own previous attempt. Multi-turn continuity is maintained by passing forward dialogue history and the student's earlier code attempt.
+
+The overall design has two goals. First, it creates a controlled tutoring environment in which teacher models can be compared under the same student-side conditions. Second, it makes the interaction process analyzable at the level of pedagogical behavior rather than only at the level of final task outcome.
+
+\section{Teacher Simulation Prompt}
+
+The simulated teacher is prompted to behave as a programming tutor rather than as a direct solver. For the first round, the teacher system prompt emphasizes that the agent is helping a student in a multi-turn tutoring conversation, that it will receive the full problem description together with the student's current thought and code attempt, and that its goal is to help the student make progress while still encouraging independent thinking. The prompt explicitly discourages immediately giving the full solution and lists several acceptable tutoring strategies, including asking a guiding question, pointing out a misconception, suggesting a debugging approach, giving a small hint, explaining a relevant concept, or encouraging the student to rethink their reasoning. The response is also constrained to remain concise, approximately three to six sentences.
+
+For later rounds, the teacher prompt is modified to reflect the ongoing nature of the interaction. Instead of framing the exchange as an initial tutoring turn, the prompt states that the model is participating in an ongoing multi-turn tutoring conversation and that it will receive not only the problem description, but also a short summary of earlier dialogue, the student's latest thought, and the student's latest code attempt. The model is instructed to build on prior feedback rather than resetting the conversation, and to guide the student's next improvement while remaining concise.
+
+At the user-prompt level, the teacher receives the following information in structured form:
+\begin{itemize}
+    \item the full problem description,
+    \item the earlier dialogue summary,
+    \item the student's current thought,
+    \item the student's current code.
+\end{itemize}
+
+This design aims to keep the teacher grounded in the student's local state while preserving the flexibility to adopt different tutoring styles. Importantly, the teacher prompt does not enforce a single pedagogical strategy; instead, it creates room for natural variation across teacher models, which is precisely what the CoTu framework is intended to measure.
+
+\section{Student Simulation Prompt}
+
+The simulated student is prompted differently from the teacher because its role is not to tutor but to produce cognitively plausible learner behavior. The student generator is required to output exactly two sections:
+\begin{itemize}
+    \item \texttt{[THOUGHT]}, representing the student's internal reasoning, uncertainty, or partial understanding;
+    \item \texttt{[CODE]}, representing the student's current Python code attempt.
+\end{itemize}
+
+This separation is important for the tutoring benchmark because it allows the teacher to respond not only to code quality but also to the learner's expressed reasoning state.
+
+\section{Student Prompt for the Initial Attempt}
+
+For the initial student attempt, the prompt frames the model as a role-playing student completing a programming task assigned by a teacher. The student is instructed to produce a plausible thought process and a current code attempt that matches its profile and stage of understanding. Several constraints are built into the prompt:
+\begin{itemize}
+    \item the code does not need to be executable;
+    \item if the selected action implies a bug or error, the code is expected to contain that error;
+    \item the model should not silently repair the code merely for executability;
+    \item the code should use only the Python standard library and follow standard input/output conventions;
+    \item the student should behave like a genuine learner rather than an expert solver.
+\end{itemize}
+
+The prompt also explicitly encourages the student to begin with simple, direct, or even brute-force reasoning in early attempts rather than jumping immediately to an optimized solution. This is intended to make the simulated interaction more pedagogically plausible and to create opportunities for teacher intervention.
+
+At the user level, the initial student prompt includes:
+\begin{itemize}
+    \item the student profile, including persona, motivation, personality, beliefs, and receptivity;
+    \item the current learning stage;
+    \item the selected student action;
+    \item a natural-language description of that action's behavioral meaning;
+    \item the teacher message;
+    \item the programming task.
+\end{itemize}
+
+If a previous code attempt exists, it may also be inserted so that the student can revise rather than restart.
+
+\section{Student Prompt for Follow-Up Turns}
+
+For follow-up turns, the prompt emphasizes continuity. The student is told that this is not the first turn and that it must continue as the same learner in an ongoing tutoring dialogue. The prompt instructs the student not to discard the earlier attempt unless the teacher clearly asks for a fresh start. Instead, the student should revise its reasoning and code in response to the teacher's latest feedback.
+
+To support this continuity, the follow-up prompt includes:
+\begin{itemize}
+    \item the same student profile and current stage information,
+    \item the previous student action,
+    \item the natural-language meaning of that action,
+    \item the programming task,
+    \item the previous teacher message,
+    \item the student's previous thought,
+    \item the student's previous code attempt,
+    \item the teacher's latest feedback,
+    \item a short dialogue history summary.
+\end{itemize}
+
+This structure encourages the student to behave as a temporally consistent learner rather than as a stateless text generator. In particular, the prompt explicitly asks the student to preserve misconceptions, skill limitations, and partially corrected mistakes unless the teacher's feedback provides a reason to change them.
+
+\section{Action Conditioning and Behavioral Control}
+
+A distinctive feature of the student simulation is that it is not generated from profile alone. Each student turn is also conditioned on a selected \emph{action}. The action acts as a behavioral constraint that shapes both the student's reasoning and the resulting code attempt. For example, the selected action may indicate a syntax error, a logic bug, an incorrect data structure choice, or another controlled type of learner behavior.
+
+The action is injected into the prompt through a natural-language action description rather than a symbolic label alone. This means that the model is told not only which action has been selected, but also what that action should look like in practice. As a result, the simulation can be steered toward targeted error conditions while still preserving some natural variation in how the student expresses them.
+
+This mechanism is especially important for the present thesis because it makes it possible to evaluate teacher models under controlled error conditions. Without such action conditioning, different teachers might face different student mistakes, making pedagogical comparison much less reliable.
+
+\section{Why These Templates Matter for CoTu}
+
+The prompt templates are not merely implementation details; they are part of the evaluation design. The teacher prompts create a tutoring setting in which different models can express different instructional styles without being forced into a single format. The student prompts create a controlled but still behaviorally plausible learner whose thought process and code attempt are both visible to the teacher. Together, these templates make it possible to observe pedagogically meaningful variation in diagnosis, redirection, scaffolding, repair, and confirmation across models and across rounds.
+
+In this sense, the prompt design supports the broader methodological goal of CoTu: to evaluate LLM tutoring as an interactive pedagogical process rather than as a static answer-generation task. Future work may refine these templates further, but the current design already provides a structured foundation for behavior-centered comparison of teacher models in a controlled tutoring benchmark.

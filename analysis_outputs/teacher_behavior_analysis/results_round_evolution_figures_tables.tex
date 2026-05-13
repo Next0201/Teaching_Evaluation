@@ -1,0 +1,108 @@
+% Round-level evolution figures/tables
+% Required packages in preamble:
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% \usepackage{pgfplots}
+% \pgfplotsset{compat=1.18}
+
+% All distributions in this file are computed on the first three annotated teacher turns only.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Primary-behavior rates by teacher round. Within each round column, the highest rate is shown in bold.}
+\begin{tabular}{lrrr}
+\toprule
+Primary behavior & Round 1 & Round 2 & Round 3 \\
+\midrule
+PB1 Basic Diagnosis & 11.0\% & 1.5\% & 1.2\% \\
+PB2 Logic Diagnosis & 12.2\% & 6.0\% & 0.8\% \\
+PB3 Strategy Redirect & \textbf{61.8\%} & 13.2\% & 2.0\% \\
+PB4 Concept Scaffold & 2.8\% & 4.8\% & 4.0\% \\
+PB5 Direct Patch & 8.0\% & 11.5\% & 8.0\% \\
+PB6 Validate/Confirm & 4.2\% & \textbf{63.0\%} & \textbf{84.0\%} \\
+\bottomrule
+\end{tabular}
+\label{tab:round-primary}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=7cm,
+    ymin=0, ymax=100,
+    xlabel={Teacher round},
+    ylabel={Prevalence per message (\%)},
+    xtick={1,2,3},
+    legend style={at={(0.5,1.24)},anchor=south,legend columns=2,font=\small},
+    grid=major,
+]
+\addplot coordinates {(1,96.0) (2,96.2) (3,96.0)};
+\addplot coordinates {(1,45.8) (2,85.2) (3,89.5)};
+\addplot coordinates {(1,79.2) (2,53.5) (3,42.5)};
+\addplot coordinates {(1,2.5) (2,22.0) (3,53.5)};
+\addplot coordinates {(1,19.5) (2,43.5) (3,39.5)};
+\addplot coordinates {(1,84.2) (2,15.0) (3,2.8)};
+\addplot coordinates {(1,17.5) (2,30.8) (3,24.8)};
+\addplot coordinates {(1,44.5) (2,15.5) (3,6.8)};
+\addplot coordinates {(1,6.0) (2,13.8) (3,19.0)};
+\addplot coordinates {(1,4.5) (2,17.5) (3,14.8)};
+\addplot coordinates {(1,12.8) (2,15.5) (3,5.2)};
+\addplot coordinates {(1,3.0) (2,0.2) (3,1.0)};
+\legend{Student-State Grounded,Affective Support,Efficiency Alert,Socratic Prompt,Test-or-Trace Prompt,Submit Signal,Edge-Case Check,Code Cleanup,High Disclosure,Metacognitive Prompt,Error Localization,Concept Linking}
+\end{axis}
+\end{tikzpicture}
+\caption{Round-level evolution of secondary behaviors.}
+\label{fig:round-secondary}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Secondary-behavior rates by teacher round. Within each round column, the top three rates are shown in bold.}
+\begin{tabular}{lrrr}
+\toprule
+Secondary behavior & Round 1 & Round 2 & Round 3 \\
+\midrule
+Student-State Grounded & \textbf{96.0\%} & \textbf{96.2\%} & \textbf{96.0\%} \\
+Affective Support & 45.8\% & \textbf{85.2\%} & \textbf{89.5\%} \\
+Efficiency Alert & \textbf{79.2\%} & \textbf{53.5\%} & 42.5\% \\
+Submit Signal & 2.5\% & 22.0\% & \textbf{53.5\%} \\
+Test-or-Trace Prompt & 19.5\% & 43.5\% & 39.5\% \\
+Socratic Prompt & \textbf{84.2\%} & 15.0\% & 2.8\% \\
+Concept Linking & 17.5\% & 30.8\% & 24.8\% \\
+Error Localization & 44.5\% & 15.5\% & 6.8\% \\
+Edge-Case Check & 6.0\% & 13.8\% & 19.0\% \\
+Code Cleanup & 4.5\% & 17.5\% & 14.8\% \\
+High Disclosure & 12.8\% & 15.5\% & 5.2\% \\
+Metacognitive Prompt & 3.0\% & 0.2\% & 1.0\% \\
+\bottomrule
+\end{tabular}
+\label{tab:round-secondary}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=6.8cm,
+    ymin=0, ymax=100,
+    xlabel={Teacher round},
+    ylabel={Student full-pass rate (\%)},
+    xtick={1,2,3},
+    legend style={at={(0.5,1.15)},anchor=south,legend columns=4,font=\small},
+    grid=major,
+]
+\addplot coordinates {(1,15.0) (2,54.0) (3,63.0)};
+\addplot coordinates {(1,15.0) (2,63.0) (3,70.0)};
+\addplot coordinates {(1,15.0) (2,67.0) (3,69.0)};
+\addplot coordinates {(1,15.0) (2,57.0) (3,59.0)};
+\legend{DeepSeek,GLM,Kimi,Qwen}
+\end{axis}
+\end{tikzpicture}
+\caption{Student full-pass rate across the first three teacher rounds.}
+\label{fig:round-student-pass}
+\end{figure}

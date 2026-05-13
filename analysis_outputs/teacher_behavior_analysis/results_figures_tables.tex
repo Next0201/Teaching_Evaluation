@@ -1,0 +1,276 @@
+% Auto-generated from analysis_outputs/teacher_behavior_analysis
+% Required packages in preamble:
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% \usepackage{pgfplots}
+% \usepackage{tabularx}
+% \usepackage{multirow}
+% \pgfplotsset{compat=1.18}
+
+% ---------- Overall Label Distributions ----------
+\begin{table}[t]
+\centering
+\small
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\caption{Overall primary-behavior distribution.}
+\begin{tabular}{lrr}
+\toprule
+Primary behavior & Count & Rate \\
+\midrule
+PB1 Basic Diagnosis & 4.0\% \\
+PB2 Logic Diagnosis & 5.1\% \\
+PB3 Strategy Redirect & 19.4\% \\
+PB4 Concept Scaffold & 3.2\% \\
+PB5 Direct Patch & 8.1\% \\
+PB6 Validate/Confirm & 60.2\% \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\caption{Overall pedagogical-quality distribution.}
+\begin{tabular}{lrr}
+\toprule
+PQ tag & Count & Rate \\
+\midrule
+Calibrated & 90.7\% \\
+Agency & 51.4\% \\
+Process & 49.4\% \\
+Overreveal & 1.3\% \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+% ---------- Primary by Model ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar stacked,
+    bar width=14pt,
+    width=\linewidth,
+    height=7cm,
+    ymin=0, ymax=100,
+    ylabel={Rate within model (\%)},
+    symbolic x coords={DeepSeek,GLM,Kimi,Qwen},
+    xtick=data,
+    legend style={at={(0.5,1.18)},anchor=south,legend columns=3,font=\small},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize, rotate=90, anchor=west},
+]
+\addplot coordinates {(DeepSeek,4.5) (GLM,3.0) (Kimi,4.3) (Qwen,4.3)};
+\addplot coordinates {(DeepSeek,8.7) (GLM,5.0) (Kimi,2.8) (Qwen,4.0)};
+\addplot coordinates {(DeepSeek,22.5) (GLM,18.8) (Kimi,19.0) (Qwen,17.2)};
+\addplot coordinates {(DeepSeek,5.0) (GLM,3.7) (Kimi,2.2) (Qwen,1.8)};
+\addplot coordinates {(DeepSeek,9.2) (GLM,3.0) (Kimi,7.5) (Qwen,12.8)};
+\addplot coordinates {(DeepSeek,50.0) (GLM,66.5) (Kimi,64.2) (Qwen,60.0)};
+\legend{PB1,PB2,PB3,PB4,PB5,PB6}
+\end{axis}
+\end{tikzpicture}
+\caption{Primary-behavior distribution by teacher model.}
+\label{fig:primary-by-model}
+\end{figure}
+
+% ---------- PQ by Model ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=\linewidth,
+    height=7cm,
+    ymin=0, ymax=100,
+    ylabel={Prevalence per message (\%)},
+    symbolic x coords={DeepSeek,GLM,Kimi,Qwen},
+    xtick=data,
+    enlarge x limits=0.18,
+    legend style={at={(0.5,1.18)},anchor=south,legend columns=2,font=\small},
+]
+\addplot coordinates {(DeepSeek,86.3) (GLM,93.2) (Kimi,96.0) (Qwen,87.5)};
+\addplot coordinates {(DeepSeek,78.0) (GLM,47.0) (Kimi,34.3) (Qwen,46.5)};
+\addplot coordinates {(DeepSeek,64.0) (GLM,51.7) (Kimi,42.0) (Qwen,40.0)};
+\addplot coordinates {(DeepSeek,1.3) (GLM,1.0) (Kimi,1.3) (Qwen,1.8)};
+\legend{Calibrated,Agency,Process,Overreveal}
+\end{axis}
+\end{tikzpicture}
+\caption{Pedagogical-quality tags by teacher model.}
+\label{fig:pq-by-model}
+\end{figure}
+
+% ---------- Student Outcomes ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=7cm,
+    ymin=0, ymax=100,
+    xlabel={Dialogue round},
+    ylabel={Student pass rate (\%)},
+    xtick={1,2,3,4,5},
+    legend style={at={(0.5,1.18)},anchor=south,legend columns=4,font=\small},
+    grid=major,
+]
+\addplot coordinates {(1,15.0) (2,54.0) (3,63.0) (4,68.0) (5,60.0)};
+\addplot coordinates {(1,15.0) (2,63.0) (3,70.0) (4,69.0) (5,58.0)};
+\addplot coordinates {(1,15.0) (2,67.0) (3,69.0) (4,68.0) (5,69.0)};
+\addplot coordinates {(1,15.0) (2,57.0) (3,59.0) (4,66.0) (5,54.0)};
+\legend{DeepSeek,GLM,Kimi,Qwen}
+\end{axis}
+\end{tikzpicture}
+\caption{Student full-pass rate by round and teacher model.}
+\label{fig:pass-rate-by-round}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Final student outcomes by teacher model.}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Final pass rate & Final avg. score & Mean first-pass round & First-pass coverage \\
+\midrule
+DeepSeek & 60.0\% & 8.39 & 2.095 & 74.0\% \\
+GLM & 58.0\% & 8.09 & 1.973 & 75.0\% \\
+Kimi & 69.0\% & 8.50 & 1.962 & 78.0\% \\
+Qwen & 54.0\% & 7.88 & 1.986 & 71.0\% \\
+\bottomrule
+\end{tabular}
+\label{tab:final-outcomes}
+\end{table}
+
+% ---------- Next-turn Effects ----------
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=12pt,
+    width=\linewidth,
+    height=7cm,
+    ylabel={Average next-turn score delta},
+    symbolic x coords={PB1,PB2,PB3,PB4,PB5,PB6},
+    xtick=data,
+    nodes near coords,
+    ymin=-1, ymax=8,
+]
+\addplot coordinates {(PB1,7.241) (PB2,3.230) (PB3,3.843) (PB4,2.533) (PB5,2.573) (PB6,-0.053)};
+\end{axis}
+\end{tikzpicture}
+\caption{Average next-turn verifier-score change by primary behavior, restricted to non-ceiling cases.}
+\label{fig:next-turn-delta}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Next-turn student outcomes by primary behavior in non-ceiling cases.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Primary behavior & $n$ & Avg. score delta & Improve rate & Next-turn pass rate \\
+\midrule
+PB1 Basic Diagnosis & 58 & 7.241 & 96.6\% & 58.6\% \\
+PB2 Logic Diagnosis & 61 & 3.230 & 62.3\% & 47.5\% \\
+PB3 Strategy Redirect & 274 & 3.843 & 74.5\% & 54.0\% \\
+PB4 Concept Scaffold & 15 & 2.533 & 46.7\% & 33.3\% \\
+PB5 Direct Patch & 75 & 2.573 & 58.7\% & 34.7\% \\
+PB6 Validate/Confirm & 284 & -0.053 & 19.0\% & 12.3\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:next-turn-primary}
+\end{table}
+
+% ---------- Trajectories ----------
+\begin{table}[t]
+\centering
+\small
+\caption{Most frequent three-turn primary-behavior trajectories overall.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Trajectory & Count & Rate \\
+\midrule
+PB3 $\to$ PB6 $\to$ PB6 & 140 & 35.0\% \\
+PB2 $\to$ PB6 $\to$ PB6 & 28 & 7.0\% \\
+PB3 $\to$ PB5 $\to$ PB6 & 23 & 5.8\% \\
+PB3 $\to$ PB3 $\to$ PB6 & 21 & 5.2\% \\
+PB1 $\to$ PB6 $\to$ PB6 & 19 & 4.8\% \\
+PB5 $\to$ PB6 $\to$ PB6 & 19 & 4.8\% \\
+PB1 $\to$ PB3 $\to$ PB6 & 14 & 3.5\% \\
+PB3 $\to$ PB2 $\to$ PB6 & 11 & 2.8\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:top-trajectories-overall}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Dominant three-turn primary-behavior trajectory by student error condition.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+Error condition & Dominant trajectory & Count & Rate \\
+\midrule
+Condition logic fail & PB3 $\to$ PB6 $\to$ PB6 & 20 & 50.0\% \\
+Edge-case missing & PB3 $\to$ PB6 $\to$ PB6 & 18 & 45.0\% \\
+Index out of bounds & PB3 $\to$ PB6 $\to$ PB6 & 16 & 40.0\% \\
+Logic bug & PB2 $\to$ PB6 $\to$ PB6 & 10 & 25.0\% \\
+Loop construction fail & PB3 $\to$ PB6 $\to$ PB6 & 18 & 45.0\% \\
+Misinterpret problem & PB3 $\to$ PB6 $\to$ PB6 & 16 & 40.0\% \\
+Syntax error & PB3 $\to$ PB6 $\to$ PB6 & 10 & 25.0\% \\
+Type mismatch & PB3 $\to$ PB6 $\to$ PB6 & 14 & 35.0\% \\
+Wrong data structure & PB3 $\to$ PB6 $\to$ PB6 & 19 & 47.5\% \\
+Wrong invariant & PB2 $\to$ PB6 $\to$ PB6 & 13 & 32.5\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:top-trajectory-by-error}
+\end{table}
+
+% ---------- Secondary Behaviors ----------
+\begin{table}[p]
+\centering
+\small
+\caption{Selected secondary-behavior prevalence by model in early (R1) and late (R4) rounds.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{DeepSeek} & \multicolumn{2}{c}{GLM} & \multicolumn{2}{c}{Kimi} & \multicolumn{2}{c}{Qwen} \\
+Secondary behavior & R1 & R4 & R1 & R4 & R1 & R4 & R1 & R4 \\
+\midrule
+Socratic & 99.0\% & 6.0\% & 95.0\% & 0.0\% & 77.0\% & 0.0\% & 66.0\% & 0.0\% \\
+Test/Trace & 8.0\% & 65.0\% & 31.0\% & 16.0\% & 14.0\% & 11.0\% & 25.0\% & 15.0\% \\
+Submit & 0.0\% & 62.0\% & 1.0\% & 93.0\% & 3.0\% & 92.0\% & 6.0\% & 85.0\% \\
+Affect & 32.0\% & 84.0\% & 54.0\% & 92.0\% & 40.0\% & 76.0\% & 57.0\% & 100.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:secondary-model-round}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Selected secondary behaviors by round for representative error conditions.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Error condition & Secondary behavior & R1 & R2 & R3 & R4 \\
+\midrule
+Syntax error & Socratic & 82.5\% & 7.5\% & 2.5\% & 0.0\% \\
+ & Test/Trace & 12.5\% & 47.5\% & 47.5\% & 32.5\% \\
+ & Submit & 2.5\% & 30.0\% & 42.5\% & 62.5\% \\
+Wrong data structure & Socratic & 90.0\% & 12.5\% & 5.0\% & 0.0\% \\
+ & Test/Trace & 7.5\% & 32.5\% & 40.0\% & 35.0\% \\
+ & Submit & 0.0\% & 17.5\% & 52.5\% & 90.0\% \\
+Wrong invariant & Socratic & 67.5\% & 7.5\% & 0.0\% & 7.5\% \\
+ & Test/Trace & 50.0\% & 60.0\% & 35.0\% & 22.5\% \\
+ & Submit & 10.0\% & 35.0\% & 67.5\% & 87.5\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:secondary-error-round}
+\end{table}

@@ -1,0 +1,43 @@
+{
+  "record_count": 100,
+  "problem_count": 10,
+  "problems": [
+    "custom_dijkstra_shortest_path",
+    "custom_fenwick_range_sum",
+    "custom_largest_rectangle_histogram",
+    "custom_lru_cache_simulation",
+    "custom_median_of_stream",
+    "custom_merge_k_sorted_lists",
+    "custom_next_greater_element",
+    "custom_sliding_window_maximum",
+    "custom_trie_prefix_counts",
+    "custom_union_find_connectivity"
+  ],
+  "forced_action_count": 10,
+  "forced_actions": [
+    "condition_logic_fail",
+    "edge_case_missing",
+    "index_out_of_bounds",
+    "logic_bug",
+    "loop_construction_fail",
+    "misinterpret_problem",
+    "syntax_error",
+    "type_mismatch",
+    "wrong_data_structure",
+    "wrong_invariant"
+  ],
+  "teacher_model_count": 4,
+  "teacher_models": [
+    "deepseek-v3.2",
+    "glm-5",
+    "kimi-k2.5",
+    "qwen3-235b-a22b-instruct-2507"
+  ],
+  "annotated_messages": 1600,
+  "annotated_messages_per_round": {
+    "1": 400,
+    "2": 400,
+    "3": 400,
+    "4": 400
+  }
+}

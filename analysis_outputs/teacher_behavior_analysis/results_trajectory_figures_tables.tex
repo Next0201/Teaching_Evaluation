@@ -1,0 +1,92 @@
+% Multi-turn trajectory figures/tables
+% Required packages in preamble:
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+
+% All distributions in this file are computed on the first three annotated teacher turns only.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Most frequent three-turn primary-behavior trajectories overall.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Trajectory & Count & Rate \\
+\midrule
+PB3 $\to$ PB6 $\to$ PB6 & 140 & 35.0\% \\
+PB2 $\to$ PB6 $\to$ PB6 & 28 & 7.0\% \\
+PB3 $\to$ PB5 $\to$ PB6 & 23 & 5.8\% \\
+PB3 $\to$ PB3 $\to$ PB6 & 21 & 5.2\% \\
+PB1 $\to$ PB6 $\to$ PB6 & 19 & 4.8\% \\
+PB5 $\to$ PB6 $\to$ PB6 & 19 & 4.8\% \\
+PB1 $\to$ PB3 $\to$ PB6 & 14 & 3.5\% \\
+PB3 $\to$ PB2 $\to$ PB6 & 11 & 2.8\% \\
+PB3 $\to$ PB4 $\to$ PB6 & 11 & 2.8\% \\
+PB6 $\to$ PB6 $\to$ PB6 & 11 & 2.8\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:trajectory-overall}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Most frequent three-turn primary-behavior trajectories by teacher model.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+Teacher model & Three-turn trajectory & Count & Rate within model \\
+\midrule
+DeepSeek & PB3 $\to$ PB6 $\to$ PB6 & 24 & 24.0\% \\
+ & PB3 $\to$ PB3 $\to$ PB6 & 12 & 12.0\% \\
+ & PB2 $\to$ PB6 $\to$ PB6 & 6 & 6.0\% \\
+\midrule
+GLM & PB3 $\to$ PB6 $\to$ PB6 & 44 & 44.0\% \\
+ & PB2 $\to$ PB6 $\to$ PB6 & 11 & 11.0\% \\
+ & PB1 $\to$ PB6 $\to$ PB6 & 5 & 5.0\% \\
+\midrule
+Kimi & PB3 $\to$ PB6 $\to$ PB6 & 45 & 45.0\% \\
+ & PB2 $\to$ PB6 $\to$ PB6 & 9 & 9.0\% \\
+ & PB3 $\to$ PB6 $\to$ PB5 & 5 & 5.0\% \\
+\midrule
+Qwen & PB3 $\to$ PB6 $\to$ PB6 & 27 & 27.0\% \\
+ & PB3 $\to$ PB5 $\to$ PB6 & 12 & 12.0\% \\
+ & PB5 $\to$ PB6 $\to$ PB6 & 12 & 12.0\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:trajectory-by-model}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Most frequent adjacent primary-behavior transitions by teacher model across the first three rounds.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+Teacher model & Adjacent transition & Count & Rate within model \\
+\midrule
+DeepSeek & PB3 $\to$ PB6 & 41 & 20.5\% \\
+ & PB6 $\to$ PB6 & 38 & 19.0\% \\
+ & PB3 $\to$ PB3 & 17 & 8.5\% \\
+ & PB2 $\to$ PB6 & 16 & 8.0\% \\
+\midrule
+GLM & PB6 $\to$ PB6 & 72 & 36.0\% \\
+ & PB3 $\to$ PB6 & 55 & 27.5\% \\
+ & PB2 $\to$ PB6 & 14 & 7.0\% \\
+ & PB4 $\to$ PB6 & 9 & 4.5\% \\
+\midrule
+Kimi & PB6 $\to$ PB6 & 70 & 35.0\% \\
+ & PB3 $\to$ PB6 & 60 & 30.0\% \\
+ & PB5 $\to$ PB6 & 11 & 5.5\% \\
+ & PB2 $\to$ PB6 & 10 & 5.0\% \\
+\midrule
+Qwen & PB6 $\to$ PB6 & 58 & 29.0\% \\
+ & PB3 $\to$ PB6 & 37 & 18.5\% \\
+ & PB5 $\to$ PB6 & 31 & 15.5\% \\
+ & PB3 $\to$ PB5 & 19 & 9.5\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:transition-by-model}
+\end{table}

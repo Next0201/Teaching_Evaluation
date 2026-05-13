@@ -1,0 +1,18 @@
+# Local archives and files not intended for GitHub
+other/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local/system files
+.DS_Store
+.codex
+
+# Large/generated run logs
+teacher_student_log*.jsonl
+output_*.jsonl
+
+# Keep curated analysis outputs unless explicitly ignored elsewhere.
